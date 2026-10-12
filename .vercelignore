@@ -1,0 +1,16 @@
+data/
+docs/
+.workbuddy-ai/
+__pycache__/
+**/__pycache__/
+*.pyc
+.probe/
+.wbapp_*
+.env.local
+
+# 本地服务入口：Vercel 的 Python 构建器会把它们误判为应用入口
+main.py
+app/main.py
+app/server.py
+app/engine.py
+app/store.py

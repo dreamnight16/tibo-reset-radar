@@ -1,0 +1,16 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "poll_interval_seconds": 300,
+  "history_fetch_delay_seconds": 1.2,
+  "history_lookback_days": 120,
+  "sources": {
+    "aihot_base": "https://aihot.news",
+    "aihot_path": "/codex-reset",
+    "x_api_bearer_token": ""
+  },
+  "notify": {
+    "webhook_url": "",
+    "desktop": false
+  }
+}

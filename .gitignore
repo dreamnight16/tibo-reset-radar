@@ -1,0 +1,32 @@
+# Runtime data
+data/*.json
+data/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Vercel
+.vercel/
+.env*
+!.env.example
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Agent workspace (local only)
+.workbuddy/
+.workbuddy-ai/
+
+# Scratch
+.tpl/
+.probe/
+*.genie

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "functions": {
+    "api/view.py": {
+      "includeFiles": "app/{__init__,util,sources,predict,viewapi}.py",
+      "maxDuration": 30
+    },
+    "api/health.py": {
+      "includeFiles": "app/{__init__,util}.py",
+      "maxDuration": 10
+    },
+    "api/refresh.py": {
+      "includeFiles": "app/{__init__,util,sources,predict,viewapi}.py",
+      "maxDuration": 30
+    }
+  }
+}

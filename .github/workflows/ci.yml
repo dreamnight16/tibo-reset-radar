@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile all modules
+        run: python -m compileall -q app api tests
+
+      - name: Verify the project declares no third-party runtime dependencies
+        run: |
+          if [ -s requirements.txt ] && grep -qvE '^\s*(#|$)' requirements.txt; then
+            echo "requirements.txt must stay empty: this project is standard-library only." >&2
+            exit 1
+          fi
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
