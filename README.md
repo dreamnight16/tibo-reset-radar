@@ -144,6 +144,7 @@ If the source reports an **announced, not-yet-effective reset** whose window beg
 
 - Reset intervals are highly dispersed: the 2026-12-06 snapshot has 19 intervals with a population standard deviation of about 7.7 days, and resets often arrive on consecutive days. Probabilities are indicative, not promises.
 - History covers roughly 90 days. Fewer than 3 confirmed resets produces no probability; 3–7 intervals is low confidence, 8–14 medium, and 15+ only reaches high confidence when dispersion is also low.
+- The confidence label reflects sample size and interval dispersion only; it is not a calibrated probability.
 - The walk-forward evaluation has 16 forecasts, below the script's 30-sample threshold. It is descriptive evidence about one snapshot, not a measured production accuracy.
 - Point forecasts miss the actual reset date by 4.0 days MAE (baseline 4.25), and the Brier difference from the baseline has a 95% interval that includes zero. We do not claim the model beats the baseline.
 - Planned resets that Tibo has not announced cannot be anticipated.
