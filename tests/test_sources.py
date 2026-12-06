@@ -79,8 +79,9 @@ class ParseStatusTest(unittest.TestCase):
         html = "<p>当前没有等待生效的重置</p>"
         self.assertFalse(sources.parse_status(html)["pending"])
 
-    def test_pending_when_the_marker_is_absent(self):
+    def test_pending_requires_waiting_text(self):
         self.assertTrue(sources.parse_status("<p>等待生效</p>")["pending"])
+        self.assertFalse(sources.parse_status("<p>普通页面</p>")["pending"])
 
     def test_reads_schedule_fields_from_the_flight_payload(self):
         html = (

@@ -66,10 +66,15 @@ def _nth_weekday(year: int, month: int, weekday: int, n: int) -> datetime:
 
 
 def us_pacific_offset(dt_utc: datetime) -> int:
-    """返回美西相对 UTC 的偏移（PDT=-7 / PST=-8）。"""
+    """返回美西相对 UTC 的偏移（PDT=-7 / PST=-8）。
+
+    DST 在 3 月第二个周日 02:00 PST（10:00 UTC）开始，
+    在 11 月第一个周日 02:00 PDT（09:00 UTC）结束。用当地午夜比较会把
+    切换日 00:00–10:00 UTC 的时段算错一个偏移。
+    """
     y = dt_utc.year
-    dst_start = _nth_weekday(y, 3, 6, 2)  # 3 月第二个周日
-    dst_end = _nth_weekday(y, 11, 6, 1)  # 11 月第一个周日
+    dst_start = _nth_weekday(y, 3, 6, 2).replace(hour=10)  # 3 月第二个周日
+    dst_end = _nth_weekday(y, 11, 6, 1).replace(hour=9)  # 11 月第一个周日
     naive = dt_utc.replace(tzinfo=None)
     return -7 if dst_start <= naive < dst_end else -8
 

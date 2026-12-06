@@ -19,11 +19,16 @@ TYPE_MAP = {
     "额度重置": "quota_reset",
     "重置确认": "confirmed",
     "发重置卡": "reset_card",
+    # 站点自行推算、尚未落地的事件；与已确认重置分开，避免污染间隔样本
+    "推算重置": "inferred_reset",
+    "推算发卡": "inferred_card",
 }
 TYPE_LABEL = {
     "quota_reset": "额度重置",
     "confirmed": "重置确认",
     "reset_card": "重置卡",
+    "inferred_reset": "推算重置",
+    "inferred_card": "推算发卡",
 }
 
 _HISTORY_NAV_RE = re.compile(
@@ -31,6 +36,7 @@ _HISTORY_NAV_RE = re.compile(
 )
 _HISTORY_LINK_RE = re.compile(r'/codex-reset/history/(\d{4}-\d{2}-\d{2})')
 _DAY_LABEL_RE = re.compile(r'data-day="(\d{4}-\d{2}-\d{2})"[^>]*aria-label="([^"]*)"')
+_STATUS_SUFFIX_RE = re.compile(r"[（(][^）)]*[）)]\s*$")
 
 
 def _esc(key: str, html: str) -> list[str]:
@@ -40,10 +46,13 @@ def _esc(key: str, html: str) -> list[str]:
 
 
 def normalize_types(label: str) -> list[str]:
-    """把 “额度重置、重置确认” 这样的标签拆成内部枚举列表。"""
+    """把 “额度重置、重置确认” 这样的标签拆成内部枚举列表。
+
+    线上 aria-label 带状态后缀，如 “额度重置（已生效）”；后缀不是类型的一部分。
+    """
     out: list[str] = []
     for part in re.split(r"[、,，/]", label or ""):
-        key = part.strip()
+        key = _STATUS_SUFFIX_RE.sub("", part).strip()
         if key in TYPE_MAP and TYPE_MAP[key] not in out:
             out.append(TYPE_MAP[key])
     return out
@@ -101,8 +110,24 @@ def parse_stats(html: str) -> dict[str, Any]:
 
 
 def parse_status(html: str) -> dict[str, Any]:
-    """解析当前状态：是否有等待生效的重置，以及最新记录的排期信息。"""
-    pending = "当前没有等待生效的重置" not in html
+    """解析当前状态：是否有等待生效的重置，以及最新记录的排期信息。
+
+    顶部卡片只有两种文案：等待生效的重置，或上一次额度重置。不能用
+    “当前没有等待生效的重置” 是否出现来判断 pending——该提示已从线上页面移除，
+    否则任何正常页面都会被当成等待中，并触发过期的“已宣布”预测。
+    """
+    pending = False
+    card_title = None
+    m = re.search(r"等待生效的重置[^<]*</p>\s*<h2[^>]*>([^<]+)</h2>", html)
+    if m:
+        pending = True
+        card_title = clean_text(m.group(1))
+    else:
+        m = re.search(r"上一次额度重置：([^<]+)</h2>", html)
+        if m:
+            card_title = clean_text(m.group(1))
+        elif "当前没有等待生效的重置" not in html:
+            pending = "等待生效" in html
 
     # 最新一条记录（RSC 负载里的当前记录）
     titles = _esc("title", html)
@@ -114,16 +139,6 @@ def parse_status(html: str) -> dict[str, Any]:
     audiences = _esc("audienceZh", html)
     updated = _esc("updatedAt", html)
     confirmed = _esc("confirmedAt", html)
-
-    # 顶部状态卡标题
-    card_title = None
-    m = re.search(r"上一次额度重置：([^<]+)</h2>", html)
-    if m:
-        card_title = clean_text(m.group(1))
-    else:
-        m = re.search(r"等待生效的重置[^<]*</p>\s*<h2[^>]*>([^<]+)</h2>", html)
-        if m:
-            card_title = clean_text(m.group(1))
 
     return {
         "pending": pending,

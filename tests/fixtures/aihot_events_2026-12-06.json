@@ -1,0 +1,292 @@
+{
+ "fixture_version": 1,
+ "source": {
+  "name": "AIHOT · Tibo重置监控",
+  "url": "https://aihot.news/codex-reset",
+  "fetched_at": "2026-12-06T20:46:12.601007+08:00",
+  "note": "公开页面快照，仅用于离线复现；第三方聚合，非 OpenAI 官方数据。"
+ },
+ "lookback_days": 120,
+ "events": [
+  {
+   "date": "2026-12-03",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-12-02",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-11-26",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-11-25",
+   "types": [
+    "inferred_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-11-13",
+   "types": [
+    "inferred_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-11-02",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-11-01",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-28",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-26",
+   "types": [
+    "inferred_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-25",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-23",
+   "types": [
+    "inferred_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-22",
+   "types": [
+    "inferred_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-20",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-18",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-15",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-13",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-11",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-08",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-07",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-10-03",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-30",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-27",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-23",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-12",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-10",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-08",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-05",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-09-04",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-31",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-30",
+   "types": [
+    "inferred_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-28",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-26",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-24",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-22",
+   "types": [
+    "reset_card"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-13",
+   "types": [
+    "inferred_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-11",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  },
+  {
+   "date": "2026-08-09",
+   "types": [
+    "quota_reset"
+   ],
+   "types_known": true
+  }
+ ],
+ "stats": {
+  "resets_90d": 18.0,
+  "cards_90d": 10.0,
+  "median_interval_days": null,
+  "last_reset_label": "12月3日",
+  "resets_90d_label": "18 次",
+  "cards_90d_label": "10 次"
+ },
+ "status": {
+  "pending": false,
+  "card_title": "12月3日确认",
+  "record_title": "Codex 额度重置已完成",
+  "stage": "预告",
+  "precision": "deadline",
+  "window_from": "2026-12-03T16:00:00.000+08:00",
+  "window_through": "北京时间预计 12月3日 16:00 前",
+  "scope": "kindExplicit",
+  "audience": "productsZh",
+  "updated_at": "confirmedAt",
+  "confirmed_at": "occurredOn"
+ }
+}

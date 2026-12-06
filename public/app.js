@@ -54,8 +54,8 @@
     return Math.round(s / 86400) + " 天前";
   }
 
-  var TYPE_LABEL = { quota_reset: "额度重置", confirmed: "重置确认", reset_card: "重置卡" };
-  var TYPE_ORDER = ["quota_reset", "confirmed", "reset_card"];
+  var TYPE_LABEL = { quota_reset: "额度重置", confirmed: "重置确认", reset_card: "重置卡", inferred_reset: "推算重置", inferred_card: "推算发卡" };
+  var TYPE_ORDER = ["quota_reset", "confirmed", "reset_card", "inferred_reset", "inferred_card"];
 
   function render(view) {
     var pred = view.prediction || {};

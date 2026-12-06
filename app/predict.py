@@ -20,6 +20,9 @@ from .util import CST, now_cst, parse_date, us_pacific_offset
 _PST_PRESS_START = 16.5  # 16:30
 _PST_PRESS_END = 21.5    # 21:30
 
+# 数据源的“等待生效”记录超过这个时长仍未变化，视为页面未更新而非真实待生效
+_ANNOUNCED_MAX_AGE_HOURS = 36.0
+
 
 def _lognormal_cdf(x: float, mu: float, sigma: float) -> float:
     if x <= 0:
@@ -73,32 +76,43 @@ def predict(events: list[dict[str, Any]], status: dict[str, Any], now: datetime 
         "notes": [],
     }
 
-    # ---- 已宣布优先 ----
+    # ---- 已宣布优先（仅当窗口还没过期）----
+    stale_announcement = False
     if status.get("pending") and status.get("window_from"):
         try:
             wf = datetime.fromisoformat(status["window_from"])
-            result.update(
-                {
-                    "mode": "announced",
-                    "confidence": "high",
-                    "window_start": wf.isoformat(),
-                    "window_end": None,
-                    "window_label": status.get("window_through") or wf.strftime("%m月%d日 %H:%M"),
-                    "audience": status.get("audience"),
-                    "scope": status.get("scope"),
-                    "due_date": wf.date().isoformat(),
-                    "notes": ["Tibo 已公布重置时间，直接采用其窗口。"],
-                }
-            )
-            return result
-        except ValueError:
-            pass
+            if wf.tzinfo is None:
+                wf = wf.replace(tzinfo=CST)
+        except (TypeError, ValueError):
+            wf = None
+        if wf is not None:
+            age_hours = (now - wf).total_seconds() / 3600.0
+            if age_hours <= _ANNOUNCED_MAX_AGE_HOURS:
+                result.update(
+                    {
+                        "mode": "announced",
+                        "confidence": "high",
+                        "window_start": wf.isoformat(),
+                        "window_end": None,
+                        "window_label": status.get("window_through") or wf.strftime("%m月%d日 %H:%M"),
+                        "audience": status.get("audience"),
+                        "scope": status.get("scope"),
+                        "due_date": wf.date().isoformat(),
+                        "notes": ["Tibo 已公布重置时间，直接采用其窗口。"],
+                    }
+                )
+                return result
+            stale_announcement = True
 
+    stale_note = "数据源标为等待生效，但窗口早于当前时间超过 36 小时，未按已宣布重置采用。"
     if len(reset_dates) < 3:
+        notes = ["历史样本不足，暂不给出可靠预测。"]
+        if stale_announcement:
+            notes.insert(0, stale_note)
         result.update(
             {
                 "confidence": "low",
-                "notes": ["历史样本不足，暂不给出可靠预测。"],
+                "notes": notes,
             }
         )
         return result
@@ -180,6 +194,7 @@ def predict(events: list[dict[str, Any]], status: dict[str, Any], now: datetime 
             "probabilities": probs,
             "intervals": [round(x, 2) for x in intervals],
             "notes": [
+                *([stale_note] if stale_announcement else []),
                 f"基于最近 {len(intervals)} 次额度重置的间隔分布（中位数 {round(med, 1)} 天）。",
                 "Tibo 多在太平洋时间傍晚操作，对应北京时间次日早上；窗口为经验推断，非官方承诺。",
             ],

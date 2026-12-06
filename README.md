@@ -22,9 +22,10 @@ Tibo is [Thibault Sottiaux](https://x.com/thsottiaux), the product lead for Open
 | Feature | Description |
 | --- | --- |
 | **Real-time detection** | Polls every 5 minutes; flags new reset events, status changes and quota-related posts. |
-| **Event classification** | Separates *quota reset*, *reset confirmation* and *reset card* events, archived by day. |
+| **Event classification** | Separates *quota reset*, *reset confirmation*, *reset card*, and the source's *inferred reset/card* markers, archived by day. Inferred events never enter the confirmed-reset sample. |
 | **Probability forecast** | Conditional probabilities for the next 24h / 48h / 72h / 7 days. |
 | **Window forecast** | Narrows the prediction to a concrete Beijing-time window, e.g. `Oct 15, 07:30–12:30`. |
+| **Held-out evaluation** | A reproducible walk-forward script reports sample count, an empirical baseline, Brier/MAE and bootstrap intervals; the current snapshot is explicitly descriptive, not an accuracy claim. |
 | **Dashboard** | Live web UI with forecast, status, 90-day stats, timeline, original posts and event log. |
 | **Zero dependencies** | Backend is Python standard library only; frontend is plain HTML/CSS/JS with no build step. |
 
@@ -38,7 +39,7 @@ Data comes from the third-party aggregator **AIHOT · Tibo Reset Monitor** (`htt
 - One fetch yields roughly 90 days of event history plus per-day event types.
 - It is a third-party page, not an official OpenAI page; Tibo's public statements remain authoritative.
 
-> Note: the community project `orange90/tibo_reset_reminder_skill` ships a public feed, but it has been **non-functional since 2026-08-23** (28,594 consecutive failures at the time of writing). This project therefore builds its own collection and prediction pipeline and only borrows the domain ideas.
+> Note: the community project `orange90/tibo_reset_reminder_skill` ships a public feed, but that feed was unavailable during this project's initial build. This project therefore builds its own collection and prediction pipeline and only borrows the domain ideas.
 
 ---
 
@@ -58,6 +59,12 @@ python -m app.main --predict
 
 # Custom port
 python -m app.main --port 9000
+
+# Run the test suite (standard library only)
+python -m unittest discover -s tests -v
+
+# Reproduce the walk-forward evaluation on the bundled snapshot
+python tools/evaluate_forecast.py
 ```
 
 On Windows, double-click `run.bat`; on macOS / Linux use `./run.sh`.
@@ -81,7 +88,8 @@ tibo/
 │   └── util.py       # HTTP, timezone (Pacific/Beijing) and text helpers
 ├── api/              # Vercel serverless functions (view / health / refresh)
 ├── public/           # Static frontend (also served by the local server)
-├── tests/            # Standard-library unit tests
+├── tools/            # Walk-forward evaluation (evaluate_forecast.py)
+├── tests/            # Standard-library unit tests + bundled 2026-12-06 snapshot
 ├── data/             # Local runtime state (state.json, generated)
 ├── vercel.json       # Vercel deployment config
 └── config.json       # Local configuration
@@ -127,18 +135,45 @@ curl http://127.0.0.1:8787/api/view | python -m json.tool
 The forecast is explainable and lives entirely in `app/predict.py`:
 
 1. **Interval distribution** — take every *quota reset* in the last ~90 days, compute the gaps between consecutive resets, fit a **lognormal distribution**, and use the conditional survival probability `P(T ≤ elapsed + h | T > elapsed)` for the next 24/48/72 hours and 7 days.
-2. **Median residual time** — use the moment the conditional probability reaches 50% as the reference day, so a single long gap (e.g. 19 days) cannot skew the estimate.
+2. **Median residual time** — use the moment the conditional probability reaches 50% as the reference day, so a single long gap (35 days in the current snapshot) cannot skew the estimate.
 3. **Time-of-day model** — Tibo usually presses the button in the Pacific evening (16:30–21:30), which lands on the following Beijing morning: `07:30–12:30` during DST, `08:30–13:30` otherwise. The predicted day is narrowed to that window.
 
-If the source reports an **announced, not-yet-effective reset**, its window is used directly and marked *announced · high confidence*.
+If the source reports an **announced, not-yet-effective reset** whose window began no more than 36 hours ago, it is used directly and marked *announced · high confidence*. Older pending windows are treated as stale source state: the forecast falls back to the model with a note instead of emitting a past-dated high-confidence prediction.
 
 ### Limitations
 
-- Reset intervals are highly dispersed (historical standard deviation ≈ ±4.5 days) and often arrive in bursts of consecutive days, so probabilities are indicative rather than promises.
-- Only ~90 days of history is covered; no forecast is produced when the sample is too small.
+- Reset intervals are highly dispersed: the 2026-12-06 snapshot has 19 intervals with a population standard deviation of about 7.7 days, and resets often arrive on consecutive days. Probabilities are indicative, not promises.
+- History covers roughly 90 days. Fewer than 3 confirmed resets produces no probability; 3–7 intervals is low confidence, 8–14 medium, and 15+ only reaches high confidence when dispersion is also low.
+- The walk-forward evaluation has 16 forecasts, below the script's 30-sample threshold. It is descriptive evidence about one snapshot, not a measured production accuracy.
+- Point forecasts miss the actual reset date by 4.0 days MAE (baseline 4.25), and the Brier difference from the baseline has a 95% interval that includes zero. We do not claim the model beats the baseline.
 - Planned resets that Tibo has not announced cannot be anticipated.
 
 ---
+
+## Evaluation (held-out, chronological)
+
+`tools/evaluate_forecast.py` replays the production predictor without look-ahead:
+
+- For every confirmed reset after the first three, the origin is that day at 12:00 Beijing time. Only events dated on or before the origin enter the model.
+- The target is the next confirmed reset date; its time is proxied as 12:00 Beijing time because the source publishes dates, not timestamps.
+- The baseline is the empirical conditional frequency `P(elapsed < T ≤ elapsed + h | T > elapsed)` estimated on the same training intervals.
+- Uncertainty comes from a paired bootstrap over forecasts: 2,000 resamples, seed `20261206`.
+
+Bundled snapshot `tests/fixtures/aihot_events_2026-12-06.json` (fetched 2026-12-06 20:46 +08): 37 events, 20 confirmed resets, 19 intervals, 16 forecasts.
+
+| Metric | Model | Baseline | Difference (95% CI) |
+| --- | --- | --- | --- |
+| Pooled Brier (24/48/72h/7d) | 0.1861 | 0.1964 | −0.0103 (−0.0519 to +0.0327) |
+| Point MAE (days) | 4.000 | 4.250 | −0.250 (−0.688 to +0.188) |
+| Exact date hit | 3/16 (18.8%) | 3/16 (18.8%) | — |
+| Within 1 day | 7/16 (43.8%) | 6/16 (37.5%) | — |
+
+Median-residual coverage is 10/16 = 0.625 (95% CI 0.386–0.815; target 0.5), and the pooled Brier skill score is 0.0525. The script's verdict is `INSUFFICIENT_SAMPLE` (N=16 < 30): these numbers describe this snapshot and do not establish online accuracy.
+
+```bash
+python tools/evaluate_forecast.py
+python tools/evaluate_forecast.py --fetch   # collect a fresh snapshot
+```
 
 ## Design
 
