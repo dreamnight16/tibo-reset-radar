@@ -15,6 +15,11 @@ Tibo 指 [Thibault Sottiaux](https://x.com/thsottiaux)——OpenAI Codex 產品�
 
 **線上網址：** <https://reset.dreamnight.net.cn>
 
+<p align="center">
+  <img src="docs/screenshots/main-1440.png" alt="Tibo 重置雷達主介面：下一次重置視窗、機率階梯、目前狀態、30 天事件掃描與事件帳本" width="100%">
+</p>
+<p align="center"><sub>目前建置 1440 寬實拍。主視覺是下一次重置視窗；樣本數與啟發式信賴度標籤緊鄰預測，不把標籤當成校準機率。</sub></p>
+
 ---
 
 ## 它能做什麼
@@ -88,6 +93,7 @@ tibo/
 │   └── util.py       # HTTP、時區（太平洋/北京）與文字工具
 ├── api/              # Vercel Serverless 函式（view / health / refresh）
 ├── public/           # 靜態前端（Vercel 靜態目錄，本機服務同源提供）
+├── docs/             # DNDL 物件表與目前建置截圖
 ├── tools/            # walk-forward 評估腳本（evaluate_forecast.py）
 ├── tests/            # 標準函式庫單元測試 + 2026-12-06 資料快照
 ├── data/             # 本機執行時狀態（state.json，自動產生）
@@ -180,15 +186,22 @@ python tools/evaluate_forecast.py --fetch   # 採集一份新快照
 
 ## 介面設計
 
-前端嚴格遵循 **DNDL v1.0（DreamNight Design Language）**：
+前端消費 **DNDL 2.0**（DreamNight Design Language），不改動 token 來源檔：
 
-- 直角幾何（`border-radius: 0`），不使用圓角卡片與膠囊按鈕；
-- 大面積品牌實色色塊（預測區塊用品牌 Teal），文字用語意色 `--dn-text-on-color` 保證對比度；
-- 表達性排版：Display 300 字重、Kicker 大寫加字距；
-- 層級用陰影表達（僅在 hover 上浮），頂部導覽用 Acrylic 材質並有不透明回退；
-- 動效解釋狀態變化，支援 `prefers-reduced-motion`，刷新時不重播整頁入場動畫。
+- `public/vendor/dndl/css/dndl.css`、`js/dndl.js`、`tokens.json` 與字型資產原樣複製，旁邊保留上游 MIT 授權。
+- 頁面宣告 `data-product="lab"` 與 `data-expression="functional"`，只消費 `--sys-*` 角色與 DNDL 尺度；不再使用 1.0 的 `--dn-*`、Acrylic、漸層或硬編碼品牌色。
+- 物件先行：下一次重置視窗是唯一主體；狀態、30 天掃描、事件帳本與模型證據都是它的支撐物件（見 `docs/dndl-objects.md`）。
+- 載入、樣本不足和連線失敗狀態會清空或暫不顯示受影響的物件；請求失敗時不會把上一次回應留在頁面上。
+- 事件列用 `DNDL.motion.expand` 在原位展開，不彈 modal；30 天掃描在窄螢幕保留全部 30 欄，只在帶內橫向捲動。
+- 事件展開與機率條寬使用 DNDL 運動 token；支援 `prefers-reduced-motion`，重新整理只更新數值與條寬，不重播整頁入場。
+- 這是視覺語言遷移，不構成新的預測準確率聲明。
 
-設計 Token 來自 `public/vendor/dndl/`，未修改任何品牌原始色值。
+目前建置截圖：
+- `main-1440.png` — 1440 px 主面板；下一次重置視窗是唯一主體。
+- `detail-1440.png` — 以鍵盤展開的事件列；焦點環、欄位與來源原帖保持原位。
+- `empty-1440.png` — 零樣本狀態：不給出視窗與機率，也不注入佔位事件。
+- `main-390.png` — 390 px 版面；30 天帶保留 30 欄，在帶內橫向捲動。
+- `error-1440.png` — `/api/view` 失敗：所有面板清空，提供重試，不保留舊資料。
 
 ---
 
@@ -201,7 +214,7 @@ python tools/evaluate_forecast.py --fetch   # 採集一份新快照
 ## 相關專案
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 收錄本專案的個人入口網站
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL v1.0 品牌規範
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 2.0 規範
 
 ---
 

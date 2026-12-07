@@ -15,6 +15,11 @@ Tibo is [Thibault Sottiaux](https://x.com/thsottiaux), the product lead for Open
 
 **Live:** <https://reset.dreamnight.net.cn>
 
+<p align="center">
+  <img src="docs/screenshots/main-1440.png" alt="Tibo Reset Radar dashboard: next-reset window, probability ladder, current status, 30-day event sweep and event ledger" width="100%">
+</p>
+<p align="center"><sub>Current build at 1440 px. The next-reset window is the subject; sample size and the heuristic confidence label stay next to the forecast.</sub></p>
+
 ---
 
 ## Features
@@ -88,6 +93,7 @@ tibo/
 │   └── util.py       # HTTP, timezone (Pacific/Beijing) and text helpers
 ├── api/              # Vercel serverless functions (view / health / refresh)
 ├── public/           # Static frontend (also served by the local server)
+├── docs/             # DNDL object table and current-build screenshots
 ├── tools/            # Walk-forward evaluation (evaluate_forecast.py)
 ├── tests/            # Standard-library unit tests + bundled 2026-12-06 snapshot
 ├── data/             # Local runtime state (state.json, generated)
@@ -178,15 +184,22 @@ python tools/evaluate_forecast.py --fetch   # collect a fresh snapshot
 
 ## Design
 
-The frontend follows **DNDL v1.0 (DreamNight Design Language)**:
+The frontend consumes **DNDL 2.0** from `dreamnight-design` without editing the token source:
 
-- Right-angle geometry (`border-radius: 0`) — no rounded cards or pill buttons;
-- Large brand colour fields (the forecast block uses brand Teal) with semantic `--dn-text-on-color` text;
-- Expressive typography: 300-weight display, uppercase letter-spaced kickers;
-- Elevation only for hierarchy (hover lift), Acrylic for the top bar with an opaque fallback;
-- Motion explains state, honours `prefers-reduced-motion`, and never replays the page entrance on data refresh.
+- `public/vendor/dndl/css/dndl.css`, `js/dndl.js`, `tokens.json` and the font assets are copied verbatim; the upstream MIT licence is kept beside them.
+- The page declares `data-product="lab"` and `data-expression="functional"` and consumes only `--sys-*` roles and DNDL scales. No 1.0 `--dn-*` variables, Acrylic, gradients or hardcoded brand colours remain.
+- Objects come first: the next-reset window is the single subject; status, the 30-day sweep, the event ledger and model evidence are its supporting objects (see `docs/dndl-objects.md`).
+- Loading, insufficient-sample and connection-failure states clear or withhold the affected objects; a failed request never leaves the previous response on screen.
+- Event rows expand in place with `DNDL.motion.expand`; there is no modal. The 30-day sweep keeps all 30 columns and scrolls inside its own band at narrow widths.
+- Event expansion and probability-bar updates use DNDL motion tokens; `prefers-reduced-motion` is honoured, and data refresh updates values without replaying a page entrance.
+- This is a visual-language migration, not a claim of new forecast accuracy.
 
-Design tokens live in `public/vendor/dndl/`, and no brand value has been modified.
+Current-build screenshots:
+- `main-1440.png` — full dashboard at 1440 px; the next-reset window is the subject.
+- `detail-1440.png` — event row expanded by keyboard; focus ring, fields and source posts stay in place.
+- `empty-1440.png` — zero-sample state: no window and no probabilities; no placeholder event.
+- `main-390.png` — 390 px layout; the 30-day band keeps 30 columns and scrolls horizontally.
+- `error-1440.png` — `/api/view` failure; every panel is cleared, with retry and no stale data.
 
 ---
 
@@ -199,7 +212,7 @@ This is a third-party monitoring tool and is **not affiliated with OpenAI**. All
 ## Related
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — the personal portal this project is listed on
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL v1.0 brand specification
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 2.0 specification
 
 ---
 

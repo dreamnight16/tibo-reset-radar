@@ -3,146 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tibo 重置雷达 · Codex 额度重置实时监控与预测</title>
-  <meta name="description" content="实时检测 Tibo(@thsottiaux) 是否重置 Codex 额度，并基于历史间隔分布预测下一次重置窗口。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2359AAA5'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/vendor/dndl/tokens.css" />
-  <link rel="stylesheet" href="/vendor/dndl/materials.css" />
-  <link rel="stylesheet" href="/vendor/dndl/motion.css" />
+  <title>Tibo 重置雷达 · Codex 额度重置监测</title>
+  <meta name="description" content="监测 Tibo（@thsottiaux）的 Codex 额度重置公告，用公开事件与历史间隔给出下一次重置窗口，并明确显示样本与不确定性。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%234238FF'/%3E%3Cpath d='M3 8h10M8 3v10' stroke='%23FFF8E7' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/vendor/dndl/css/dndl.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
-<body>
-  <a class="skip-link dn-focus" href="#main">跳到主内容</a>
+<body data-product="lab" data-expression="functional">
+  <a class="skip" href="#main">跳到主内容</a>
 
-  <!-- 顶部悬浮导航（Acrylic） -->
-  <header class="topbar dn-acrylic" role="banner">
-    <div class="topbar__inner">
-      <div class="brand">
-        <span class="brand__mark" aria-hidden="true"></span>
-        <span class="brand__name">TIBO RESET RADAR</span>
-      </div>
-      <div class="topbar__meta">
-        <span class="live" id="live-indicator" data-state="loading">
-          <span class="live__dot" aria-hidden="true"></span>
+  <div class="rr-shell">
+    <header class="rr-mast" role="banner">
+      <a class="rr-brand" href="/" aria-label="Tibo 重置雷达首页">
+        <span class="d-mark" aria-hidden="true"><i></i></span>
+        <span class="rr-brand-copy">
+          <span class="mono">DreamNight / monitor</span>
+          <strong>Tibo Reset Radar</strong>
+        </span>
+      </a>
+      <div class="rr-mast-meta">
+        <span class="rr-live" id="live-indicator" data-state="loading">
+          <i class="d-spark" aria-hidden="true"></i>
           <span id="live-text">连接中</span>
         </span>
-        <span class="topbar__time" id="last-updated">—</span>
-        <button class="btn dn-interactive dn-focus" id="refresh-btn" type="button">
-          立即刷新
+        <span class="mono rr-updated" id="last-updated">更新于 —</span>
+        <button class="d-btn soft rr-refresh" id="refresh-btn" type="button">
+          <span class="rr-btn-long">刷新数据</span><span class="rr-btn-short">刷新</span>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main" class="page">
+    <main id="main" class="rr-main" tabindex="-1">
+      <div class="rr-error" id="connection-note" role="alert" hidden>
+        <span>无法连接本地服务。页面不会用旧数据冒充本次结果。</span>
+        <button class="d-btn ghost" id="retry-inline" type="button">重试</button>
+      </div>
 
-    <!-- Hero：预测 + 当前状态 -->
-    <section class="hero" aria-label="核心状态">
-      <!-- 预测大色块 -->
-      <article class="panel panel--predict" id="predict-panel">
-        <p class="kicker">下次重置预测</p>
-        <p class="predict__window" id="predict-window">读取中…</p>
-        <p class="predict__sub" id="predict-sub">—</p>
-
-        <div class="probs" id="prob-list" aria-label="未来概率">
-          <!-- JS 注入 -->
+      <section class="rr-hero" aria-labelledby="page-title">
+        <div class="rr-intro">
+          <p class="d-kicker">第三方监测 · Codex 额度重置</p>
+          <h1 class="rr-wordmark" id="page-title">Reset<br />Radar</h1>
+          <p class="rr-lede">
+            Tibo 按下重置键的时刻会改变 Codex 的额度窗口。这里把公开事件、历史间隔和下一次窗口放在同一张证据板上，先看样本，再看结论。
+          </p>
+          <div class="rr-intro-meta">
+            <span><b class="mono">Source</b> aihot.news / codex-reset</span>
+            <span><b class="mono">Method</b> lognormal conditional survival</span>
+            <span><b class="mono">Status</b> third-party, not OpenAI</span>
+          </div>
         </div>
 
-        <p class="predict__phase" id="predict-phase"></p>
-        <p class="fineprint" id="predict-note">
-          预测为基于历史数据的经验推断，非 OpenAI 官方承诺。
-        </p>
-      </article>
+        <article class="rr-forecast" id="predict-panel" data-mode="loading" aria-label="下一次重置窗口预测">
+          <div class="rr-forecast-top">
+            <p class="mono">下一次重置 / forecast</p>
+            <div class="rr-chips">
+              <span class="d-chip rr-phase" id="predict-phase">阶段 · —</span>
+              <span class="d-chip rr-confidence" id="predict-confidence" title="置信度标签只反映样本量与离散度，不是校准概率">置信 · —</span>
+            </div>
+          </div>
+          <p class="rr-forecast-window" id="predict-window">读取中…</p>
+          <p class="rr-forecast-sub" id="predict-sub">首次采集可能需要数十秒</p>
 
-      <!-- 当前状态 -->
-      <div class="hero__side">
-        <article class="panel panel--status" id="status-panel">
-          <p class="kicker">当前状态</p>
-          <p class="status__headline" id="status-headline">—</p>
-          <p class="status__detail" id="status-detail">—</p>
-          <dl class="status__facts">
-            <div>
-              <dt>距上次重置</dt>
-              <dd id="fact-elapsed">—</dd>
-            </div>
-            <div>
-              <dt>上次重置</dt>
-              <dd id="fact-last">—</dd>
-            </div>
+          <div class="rr-probs" id="prob-list" aria-label="未来窗口概率"></div>
+
+          <div class="rr-forecast-foot">
+            <p class="rr-note" id="predict-note">预测为基于历史数据的经验推断，非 OpenAI 官方承诺。</p>
+            <p class="mono rr-forecast-source">empirical / not official</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="rr-brief" aria-label="当前状态与近 90 天统计">
+        <article class="rr-status" id="status-panel" data-state="idle">
+          <div class="rr-status-head">
+            <span class="d-orbit lg" aria-hidden="true"></span>
+            <p class="mono">当前状态</p>
+          </div>
+          <p class="rr-status-headline" id="status-headline">—</p>
+          <p class="rr-status-detail" id="status-detail">—</p>
+          <dl class="rr-status-facts">
+            <div><dt>距上次重置</dt><dd id="fact-elapsed">—</dd></div>
+            <div><dt>上次重置</dt><dd id="fact-last">—</dd></div>
           </dl>
         </article>
 
-        <article class="panel panel--stats" aria-label="近 90 天统计">
-          <p class="kicker">近 90 天</p>
-          <ul class="stats">
-            <li><span class="stats__num" id="stat-resets">—</span><span class="stats__label">额度重置</span></li>
-            <li><span class="stats__num" id="stat-cards">—</span><span class="stats__label">发重置卡</span></li>
-            <li><span class="stats__num" id="stat-median">—</span><span class="stats__label">中位间隔</span></li>
-            <li><span class="stats__num" id="stat-samples">—</span><span class="stats__label">样本数</span></li>
+        <dl class="rr-statline" aria-label="近 90 天统计">
+          <div><dt>额度重置</dt><dd id="stat-resets">—</dd></div>
+          <div><dt>发重置卡</dt><dd id="stat-cards">—</dd></div>
+          <div><dt>中位间隔</dt><dd id="stat-median">—</dd></div>
+          <div><dt>确认样本</dt><dd id="stat-samples">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="rr-band rr-sweep" aria-labelledby="sweep-title">
+        <div class="rr-band-head">
+          <div>
+            <p class="d-kicker">时间背景 / 30 days</p>
+            <h2 class="rr-h2" id="sweep-title">最近 30 天</h2>
+          </div>
+          <ul class="rr-legend" aria-label="事件颜色图例">
+            <li><i class="rr-dot rr-dot--quota"></i>额度重置</li>
+            <li><i class="rr-dot rr-dot--confirmed"></i>重置确认</li>
+            <li><i class="rr-dot rr-dot--card"></i>重置卡</li>
+            <li><i class="rr-dot rr-dot--inferred"></i>推算</li>
           </ul>
+        </div>
+        <p class="rr-scroll-hint mono">窄屏在带内横向滑动 · 保留 30 列</p>
+        <div class="rr-timeline-wrap">
+          <ol class="rr-timeline" id="timeline" aria-label="最近 30 天已记录事件"></ol>
+        </div>
+      </section>
+
+      <section class="rr-body">
+        <div class="rr-col">
+          <article class="rr-object rr-signal" aria-labelledby="signal-title">
+            <div class="rr-object-head">
+              <h2 class="rr-h2" id="signal-title">最新动态</h2>
+              <span class="mono">upstream</span>
+            </div>
+            <div id="latest-post" class="rr-post"></div>
+          </article>
+
+          <article class="rr-object rr-evidence" aria-labelledby="model-title">
+            <div class="rr-object-head">
+              <h2 class="rr-h2" id="model-title">预测依据</h2>
+              <span class="mono">sample &amp; dispersion</span>
+            </div>
+            <dl class="rr-model-facts">
+              <div><dt>样本</dt><dd id="model-samples">—</dd></div>
+              <div><dt>中位间隔</dt><dd id="model-median">—</dd></div>
+              <div><dt>平均间隔</dt><dd id="model-mean">—</dd></div>
+              <div><dt>波动</dt><dd id="model-std">—</dd></div>
+            </dl>
+            <div class="rr-dist-head"><span class="mono">间隔分布 / days</span><span class="mono">每个柱 = 一次确认间隔</span></div>
+            <ol class="rr-dist" id="model-dist" aria-label="确认重置间隔分布"></ol>
+            <ul class="rr-notes" id="model-notes"></ul>
+          </article>
+        </div>
+
+        <article class="rr-object rr-ledger" aria-labelledby="events-title">
+          <div class="rr-object-head">
+            <div>
+              <h2 class="rr-h2" id="events-title">事件记录</h2>
+              <p class="rr-object-sub">按日期倒序；点击一行在原位展开来源与属性。</p>
+            </div>
+            <span class="mono" id="events-count">—</span>
+          </div>
+          <ol class="rr-events" id="events"></ol>
+          <button class="d-btn ghost rr-more" id="events-more" type="button" hidden>显示更多事件</button>
         </article>
-      </div>
-    </section>
+      </section>
 
-    <!-- 30 天时间轴 -->
-    <section class="panel panel--timeline" aria-label="最近 30 天事件时间轴">
-      <div class="section-head">
-        <h2>最近 30 天</h2>
-        <ul class="legend" aria-hidden="true">
-          <li><i class="dot dot--quota"></i>额度重置</li>
-          <li><i class="dot dot--confirmed"></i>重置确认</li>
-          <li><i class="dot dot--card"></i>重置卡</li>
-        </ul>
-      </div>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
+      <section class="rr-band rr-alerts" aria-labelledby="alerts-title" id="alerts-panel" hidden>
+        <div class="rr-band-head">
+          <h2 class="rr-h2" id="alerts-title">告警记录</h2>
+          <span class="mono">health &amp; source</span>
+        </div>
+        <ol class="rr-alert-list" id="alerts"></ol>
+      </section>
+    </main>
 
-    <!-- 动态 + 事件记录 -->
-    <section class="columns">
-      <div class="col">
-        <article class="panel panel--feed" aria-label="Tibo 最新动态">
-          <div class="section-head"><h2>最新动态</h2></div>
-          <div id="latest-post" class="feed"></div>
-        </article>
-
-        <article class="panel panel--model" aria-label="预测依据">
-          <div class="section-head"><h2>预测依据</h2></div>
-          <dl class="model__facts">
-            <div><dt>样本</dt><dd id="model-samples">—</dd></div>
-            <div><dt>中位间隔</dt><dd id="model-median">—</dd></div>
-            <div><dt>平均间隔</dt><dd id="model-mean">—</dd></div>
-            <div><dt>波动</dt><dd id="model-std">—</dd></div>
-          </dl>
-          <p class="kicker" style="margin-top:20px">间隔分布（天）</p>
-          <ol class="dist" id="model-dist"></ol>
-          <ul class="model__notes" id="model-notes"></ul>
-        </article>
-      </div>
-
-      <article class="panel panel--events" aria-label="事件记录">
-        <div class="section-head"><h2>事件记录</h2></div>
-        <ol class="events" id="events"></ol>
-      </article>
-    </section>
-
-    <!-- 告警 -->
-    <section class="panel panel--alerts" aria-label="告警记录" id="alerts-panel" hidden>
-      <div class="section-head"><h2>告警记录</h2></div>
-      <ol class="alerts" id="alerts"></ol>
-    </section>
-
-  </main>
-
-  <footer class="footer" role="contentinfo">
-    <div class="footer__inner">
+    <footer class="rr-footer" role="contentinfo">
       <p id="source-line">数据源：—</p>
-      <p class="fineprint">
-        本项目为第三方监测工具，与 OpenAI 无关。所有预测均为经验推断，请以 Tibo 的官方发言与你在 Codex 内的实际用量为准。
-      </p>
-      <p class="fineprint" id="health-line">—</p>
-    </div>
-  </footer>
+      <p class="rr-fineprint">本项目为第三方监测工具，与 OpenAI 无关。预测为公开历史数据上的经验推断，请以 Tibo 的官方发言与你在 Codex 内的实际用量为准；置信度标签不是校准概率。</p>
+      <p class="rr-fineprint mono" id="health-line">—</p>
+    </footer>
+  </div>
 
-  <script src="/app.js"></script>
+  <script src="/vendor/dndl/js/dndl.js" defer></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>

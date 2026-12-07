@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.0 (2026-12-07)
+
+### Changed
+- **DNDL 2.0 migration**: the dashboard now consumes the unmodified `dreamnight-design` 2.0 `dndl.css`, `dndl.js`, `tokens.json` and font assets; the 1.0 token/material/motion files were removed (`public/vendor/dndl/`)
+- **Object-first UI**: the next-reset window is the single subject; status, 30-day sweep, event ledger and model evidence are supporting objects recorded in `docs/dndl-objects.md`
+- **In-place event detail**: event rows expand without a modal and return to the same row; the forecast, sample count and heuristic confidence label remain visible together
+- **Responsive sweep**: the 30-day timeline keeps all 30 columns and scrolls inside its own band on narrow screens
+- **Current-build screenshots**: `docs/screenshots/main-1440.png`, `detail-1440.png`, `empty-1440.png`, `main-390.png`, `error-1440.png`; all four READMEs share the same image with localized captions
+
+### Notes
+- This is a visual-language migration. It does not add or claim new forecast accuracy; the evaluation limitations from v1.0.0 remain.
+
 ## v1.0.0 (2026-10-12)
 
 ### New Features

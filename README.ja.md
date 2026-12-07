@@ -15,6 +15,11 @@ Tibo とは [Thibault Sottiaux](https://x.com/thsottiaux) —— OpenAI Codex �
 
 **公開サイト：** <https://reset.dreamnight.net.cn>
 
+<p align="center">
+  <img src="docs/screenshots/main-1440.png" alt="Tibo Reset Radar のメイン画面：次回リセット窓、確率ラダー、現在の状態、30 日イベントスイープ、イベント台帳" width="100%">
+</p>
+<p align="center"><sub>現行ビルドの 1440 px 実画面。次回リセット窓を主題に、サンプル数とヒューリスティックな信頼度ラベルを予測の隣に表示します。ラベルは較正済み確率ではありません。</sub></p>
+
 ---
 
 ## 機能
@@ -88,6 +93,7 @@ tibo/
 │   └── util.py       # HTTP、タイムゾーン（太平洋/北京）、テキスト処理
 ├── api/              # Vercel サーバーレス関数（view / health / refresh）
 ├── public/           # 静的フロントエンド（ローカルサーバーも同源で配信）
+├── docs/             # DNDL オブジェクト表と現行ビルドのスクリーンショット
 ├── tools/            # walk-forward 評価スクリプト（evaluate_forecast.py）
 ├── tests/            # 標準ライブラリのユニットテスト + 2026-12-06 スナップショット
 ├── data/             # ローカル実行時状態（state.json、自動生成）
@@ -178,15 +184,22 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 
 ## デザイン
 
-フロントエンドは **DNDL v1.0（DreamNight Design Language）** に厳密に従っています。
+フロントエンドは `dreamnight-design` の **DNDL 2.0** を消費し、トークン源は編集しません。
 
-- 直角のジオメトリ（`border-radius: 0`）。角丸カードやピル型ボタンは使いません。
-- 大きなブランドのベタ塗りブロック（予測ブロックはブランド Teal）。文字は意味論的な `--dn-text-on-color` でコントラストを確保します。
-- 表現力のあるタイポグラフィ：Display は 300 ウェイト、Kicker は大文字＋字間。
-- 階層は影で表現（ホバー時のみ浮上）。トップバーは Acrylic と不透明フォールバックを併用します。
-- モーションは状態を説明し、`prefers-reduced-motion` に対応します。データ更新時にページ全体の入場アニメーションを再生しません。
+- `public/vendor/dndl/css/dndl.css`、`js/dndl.js`、`tokens.json`、フォント資産はそのままコピーし、上流の MIT ライセンスを併置しています。
+- ページは `data-product="lab"` と `data-expression="functional"` を宣言し、`--sys-*` ロールと DNDL の尺度だけを消費します。1.0 の `--dn-*`、Acrylic、グラデーション、ハードコードしたブランド色は残っていません。
+- オブジェクト優先：次回リセット窓が唯一の主題で、状態・30 日スイープ・イベント台帳・モデル根拠はその支えです（`docs/dndl-objects.md`）。
+- 読み込み中・サンプル不足・接続失敗の状態では、影響するオブジェクトを空にするか表示しない。失敗した要求で前回のレスポンスを残さない。
+- イベント行は `DNDL.motion.expand` でその場で展開し、モーダルは使いません。30 日スイープは狭い画面でも 30 列を保持し、帯の中だけで横スクロールします。
+- イベント展開と確率バー幅は DNDL のモーショントークンを使い、`prefers-reduced-motion` に対応します。データ更新は値とバー幅を更新し、ページ全体の入場を再生しません。
+- これは視覚言語の移行であり、新しい予測精度の主張ではありません。
 
-デザイントークンは `public/vendor/dndl/` にあり、ブランド値は一切変更していません。
+現行ビルドのスクリーンショット：
+- `main-1440.png` — 1440 px のメイン画面。次回リセット窓を唯一の主対象とする。
+- `detail-1440.png` — キーボードで展開したイベント行。フォーカスリング、項目、元投稿はその場に残る。
+- `empty-1440.png` — サンプル 0 の状態。窓も確率も出さず、ダミーイベントも入れない。
+- `main-390.png` — 390 px のレイアウト。30 日帯は 30 列を保持し、帯内で横スクロールする。
+- `error-1440.png` — `/api/view` 失敗時。全パネルを空にし、再試行を出し、古いデータを残さない。
 
 ---
 
@@ -199,7 +212,7 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 ## 関連プロジェクト
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 本プロジェクトを掲載している個人ポータル
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL v1.0 ブランド仕様
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 2.0 仕様
 
 ---
 
