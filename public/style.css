@@ -575,7 +575,14 @@
   font-size: var(--text-meta);
   color: var(--sys-muted);
 }
-.rr-post-meta a { color: var(--sys-primary); text-decoration: underline; text-underline-offset: 3px; }
+.rr-post-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--sys-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .rr-empty {
   margin: 0;
