@@ -54,7 +54,7 @@ Types: `feat` `fix` `refactor` `test` `docs` `chore` `perf` `ci`
 - [ ] Type hints added for new public APIs
 - [ ] New tests added for new behavior
 - [ ] `CHANGELOG.md` updated
-- [ ] Frontend changes still follow DNDL 2.0 (`public/vendor/dndl/` is unmodified)
+- [ ] Frontend changes still follow DNDL 3.0 (`public/vendor/dndl3/` is unmodified)
 - [ ] UI changes include a current-build screenshot and do not introduce gradients, Acrylic, or hardcoded brand colours
 
 ## Questions?

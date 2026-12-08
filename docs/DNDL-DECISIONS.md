@@ -53,7 +53,7 @@ Tibo Reset Radar 的前端视觉迁移记录。固定层（tokens / 实现 / 脚
 
 ## D-08 2.0 vendor 删除
 
-`public/vendor/dndl/` 整体删除：LICENSE、tokens.json、css/dndl.css、js/dndl.js 与 assets/fonts（DelaGothicOne.ttf 2.4MB、MPLUSRounded1c ×4、NotoSansJP/SC、mono.woff2、ZenMaruGothic ×2）。页面中不再出现 `--sys-*`、`--dn-*`、`data-expression` 或 `DNDL.motion.expand` 的引用。
+`public/vendor/dndl/` 整体删除：LICENSE、tokens.json、css/dndl.css、js/dndl.js 与 assets/fonts（DelaGothicOne.ttf 2.4MB、MPLUSRounded1c ×4、NotoSansJP/SC、mono.woff2、ZenMaruGothic ×2）。页面中不再出现 `--sys-*`、`--dn-*` 或 `data-expression` 的引用；`DNDL.motion.expand` 保留用于展开/收起状态动画，并在 `prefers-reduced-motion` 下归零。
 
 ## D-09 不适用项
 

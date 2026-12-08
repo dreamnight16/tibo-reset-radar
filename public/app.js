@@ -1,4 +1,4 @@
-/* Tibo Reset Radar — DNDL 2.0 renderer.
+/* Tibo Reset Radar — DNDL 3.0 renderer.
    The API contract is unchanged: /api/view returns prediction, status, stats,
    timeline, latest_post, events, alerts and health. This file only changes how
    those objects are expressed and adds in-place event detail. */
