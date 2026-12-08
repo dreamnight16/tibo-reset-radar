@@ -175,6 +175,10 @@ Bundled snapshot `tests/fixtures/aihot_events_2026-12-06.json` (fetched 2026-12-
 | Exact date hit | 3/16 (18.8%) | 3/16 (18.8%) | — |
 | Within 1 day | 7/16 (43.8%) | 6/16 (37.5%) | — |
 
+![Brier score by forecast horizon and point forecast error](docs/evaluation.png)
+
+*Left: Brier score by forecast horizon, model vs empirical baseline. Right: mean absolute error of the predicted reset date. Both come from the single 2026-12-06 snapshot (N=16); the sample verdict is below.*
+
 Median-residual coverage is 10/16 = 0.625 (95% CI 0.386–0.815; target 0.5), and the pooled Brier skill score is 0.0525. The script's verdict is `INSUFFICIENT_SAMPLE` (N=16 < 30): these numbers describe this snapshot and do not establish online accuracy.
 
 ```bash
