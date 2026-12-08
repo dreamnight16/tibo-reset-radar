@@ -188,14 +188,15 @@ python tools/evaluate_forecast.py --fetch   # collect a fresh snapshot
 
 ## Design
 
-The frontend consumes **DNDL 2.0** from `dreamnight-design` without editing the token source:
+The frontend consumes **DNDL 3.0 (Precision Paper)** from `dreamnight-design` without editing the fixed layer:
 
-- `public/vendor/dndl/css/dndl.css`, `js/dndl.js`, `tokens.json` and the font assets are copied verbatim; the upstream MIT licence is kept beside them.
-- The page declares `data-product="lab"` and `data-expression="functional"` and consumes only `--sys-*` roles and DNDL scales. No 1.0 `--dn-*` variables, Acrylic, gradients or hardcoded brand colours remain.
-- Objects come first: the next-reset window is the single subject; status, the 30-day sweep, the event ledger and model evidence are its supporting objects (see `docs/dndl-objects.md`).
+- `public/vendor/dndl3/tokens.css`, `dndl.css`, `js/dndl.js` and `assets/fonts` are copied verbatim and keep the contract SHA-256 hashes (`tokens.css` `4EF3408F…`, `dndl.css` `0313E4BC…`, `js/dndl.js` `8005C6BC…`).
+- The page uses the DNDL app shell (`d3-app`, rail, topbar, page) and DNDL components; product layout lives in `rr-` classes and consumes only `var(--d3-*)` roles. The 2.0 vendor tree `public/vendor/dndl` has been removed.
+- Plain corners, four type roles, controls at 28/32/40/48, no gradients, glass or decorative shadows; motion only explains state and honours `prefers-reduced-motion`.
+- Objects come first: the next-reset window is the single subject; status, the 30-day sweep, the event ledger and model evidence are its supporting objects (2.0 object map: `docs/dndl-objects.md`; 3.0 deviations: `docs/DNDL-DECISIONS.md`).
 - Loading, insufficient-sample and connection-failure states clear or withhold the affected objects; a failed request never leaves the previous response on screen.
-- Event rows expand in place with `DNDL.motion.expand`; there is no modal. The 30-day sweep keeps all 30 columns and scrolls inside its own band at narrow widths.
-- Event expansion and probability-bar updates use DNDL motion tokens; `prefers-reduced-motion` is honoured, and data refresh updates values without replaying a page entrance.
+- Event rows expand in place from a button with `aria-expanded` and a visible focus ring; there is no modal. The 30-day sweep keeps all 30 columns and scrolls inside its own band at narrow widths.
+- Refresh updates values in place without replaying a page entrance.
 - This is a visual-language migration, not a claim of new forecast accuracy.
 
 Current-build screenshots:
@@ -216,7 +217,7 @@ This is a third-party monitoring tool and is **not affiliated with OpenAI**. All
 ## Related
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — the personal portal this project is listed on
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 2.0 specification
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 specification
 
 ---
 

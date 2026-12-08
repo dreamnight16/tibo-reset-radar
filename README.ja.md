@@ -188,14 +188,15 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 
 ## デザイン
 
-フロントエンドは `dreamnight-design` の **DNDL 2.0** を消費し、トークン源は編集しません。
+フロントエンドは `dreamnight-design` の **DNDL 3.0（Precision Paper）** を消費し、固定層は編集しません。
 
-- `public/vendor/dndl/css/dndl.css`、`js/dndl.js`、`tokens.json`、フォント資産はそのままコピーし、上流の MIT ライセンスを併置しています。
-- ページは `data-product="lab"` と `data-expression="functional"` を宣言し、`--sys-*` ロールと DNDL の尺度だけを消費します。1.0 の `--dn-*`、Acrylic、グラデーション、ハードコードしたブランド色は残っていません。
-- オブジェクト優先：次回リセット窓が唯一の主題で、状態・30 日スイープ・イベント台帳・モデル根拠はその支えです（`docs/dndl-objects.md`）。
+- `public/vendor/dndl3/tokens.css`、`dndl.css`、`js/dndl.js`、`assets/fonts` はそのままコピーし、契約 SHA-256（`tokens.css` `4EF3408F…`、`dndl.css` `0313E4BC…`、`js/dndl.js` `8005C6BC…`）を維持しています。
+- ページは DNDL のシェル（`d3-app`、rail、topbar、page）と DNDL コンポーネントを使い、製品固有のレイアウトは `rr-` クラスに置いて `var(--d3-*)` ロールだけを消費します。2.0 の `public/vendor/dndl` は削除しました。
+- 直角、4 つの書体ロール、コントロール高 28/32/40/48。グラデーション、ガラス、装飾的な影はなく、モーションは状態の説明に限り `prefers-reduced-motion` に対応します。
+- オブジェクト優先：次回リセット窓が唯一の主題で、状態・30 日スイープ・イベント台帳・モデル根拠はその支えです（2.0 のオブジェクト表は `docs/dndl-objects.md`、3.0 の差分は `docs/DNDL-DECISIONS.md`）。
 - 読み込み中・サンプル不足・接続失敗の状態では、影響するオブジェクトを空にするか表示しない。失敗した要求で前回のレスポンスを残さない。
-- イベント行は `DNDL.motion.expand` でその場で展開し、モーダルは使いません。30 日スイープは狭い画面でも 30 列を保持し、帯の中だけで横スクロールします。
-- イベント展開と確率バー幅は DNDL のモーショントークンを使い、`prefers-reduced-motion` に対応します。データ更新は値とバー幅を更新し、ページ全体の入場を再生しません。
+- イベント行は `aria-expanded` を持つボタンでその場に展開し、フォーカスリングを見せ、モーダルは使いません。30 日スイープは狭い画面でも 30 列を保持し、帯の中だけで横スクロールします。
+- 更新は値とバー幅だけを書き換え、ページ全体の入場を再生しません。
 - これは視覚言語の移行であり、新しい予測精度の主張ではありません。
 
 現行ビルドのスクリーンショット：
@@ -216,7 +217,7 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 ## 関連プロジェクト
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 本プロジェクトを掲載している個人ポータル
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 2.0 仕様
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 仕様
 
 ---
 

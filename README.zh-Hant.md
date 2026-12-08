@@ -190,14 +190,15 @@ python tools/evaluate_forecast.py --fetch   # 採集一份新快照
 
 ## 介面設計
 
-前端消費 **DNDL 2.0**（DreamNight Design Language），不改動 token 來源檔：
+前端消費 **DNDL 3.0（Precision Paper）**，不改動固定層：
 
-- `public/vendor/dndl/css/dndl.css`、`js/dndl.js`、`tokens.json` 與字型資產原樣複製，旁邊保留上游 MIT 授權。
-- 頁面宣告 `data-product="lab"` 與 `data-expression="functional"`，只消費 `--sys-*` 角色與 DNDL 尺度；不再使用 1.0 的 `--dn-*`、Acrylic、漸層或硬編碼品牌色。
-- 物件先行：下一次重置視窗是唯一主體；狀態、30 天掃描、事件帳本與模型證據都是它的支撐物件（見 `docs/dndl-objects.md`）。
+- `public/vendor/dndl3/tokens.css`、`dndl.css`、`js/dndl.js` 與 `assets/fonts` 原樣複製，並保持契約 SHA-256（`tokens.css` `4EF3408F…`、`dndl.css` `0313E4BC…`、`js/dndl.js` `8005C6BC…`）。
+- 頁面使用 DNDL 外殼（`d3-app`、rail、topbar、page）與 DNDL 元件；產品版面寫在 `rr-` 前綴類別裡，只消費 `var(--d3-*)` 角色。2.0 的 `public/vendor/dndl` 已刪除。
+- 直角、四字體角色、控制項高度 28/32/40/48；無漸層、玻璃與裝飾陰影；動效只解釋狀態並支援 `prefers-reduced-motion`。
+- 物件先行：下一次重置視窗是唯一主體；狀態、30 天掃描、事件帳本與模型證據都是它的支撐物件（2.0 物件表見 `docs/dndl-objects.md`，3.0 偏移見 `docs/DNDL-DECISIONS.md`）。
 - 載入、樣本不足和連線失敗狀態會清空或暫不顯示受影響的物件；請求失敗時不會把上一次回應留在頁面上。
-- 事件列用 `DNDL.motion.expand` 在原位展開，不彈 modal；30 天掃描在窄螢幕保留全部 30 欄，只在帶內橫向捲動。
-- 事件展開與機率條寬使用 DNDL 運動 token；支援 `prefers-reduced-motion`，重新整理只更新數值與條寬，不重播整頁入場。
+- 事件列由帶 `aria-expanded` 的按鈕在原位展開，焦點環可見，不彈 modal；30 天掃描在窄螢幕保留全部 30 欄，只在帶內橫向捲動。
+- 重新整理只更新數值與條寬，不重播整頁入場。
 - 這是視覺語言遷移，不構成新的預測準確率聲明。
 
 目前建置截圖：
@@ -218,7 +219,7 @@ python tools/evaluate_forecast.py --fetch   # 採集一份新快照
 ## 相關專案
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 收錄本專案的個人入口網站
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 2.0 規範
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 規範
 
 ---
 
