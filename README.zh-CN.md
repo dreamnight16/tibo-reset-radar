@@ -192,7 +192,7 @@ python tools/evaluate_forecast.py --fetch   # 采集一份新快照
 
 前端消费 **DNDL 4.0（Arknights interface language）**，不改动固定层：
 
-- `public/vendor/dndl4/` 中的固定层复制自 `dreamnight-design` `dndl-4.0` 分支提交 `5a03c98`（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`），与上游逐字节一致；旧版 vendor 目录已删除。
+- `public/vendor/dndl4/` 中的固定层复制自 `dreamnight-design` `dndl-4.0` 分支提交 `44ae52b`（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`），与上游逐字节一致；旧版 vendor 目录已删除。
 - 页面使用 DNDL 4.0 外壳（终端顶栏、终端报头、纸面主体、终端页脚）与 DNDL 组件；产品布局写在 `rr-` 前缀类里，只消费 `var(--dndl-*)` 角色。
 - 直角（圆角 0）、三字体角色（Noto Sans SC / Saira / IBM Plex Mono）、控件高度 24/30/36/44/48；无渐变、玻璃、模糊与阴影；动效只解释状态并支持 `prefers-reduced-motion`。
 - 纸面是主表面，顶栏、报头与页脚是显式的终端表面；不提供主题切换。

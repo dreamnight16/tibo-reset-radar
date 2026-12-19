@@ -32,7 +32,7 @@
 ## DNDL 4.0 约束映射
 
 - **表面**：纸面 `#f5f5f5` 为默认正文表面，报头、顶栏、页脚显式 `data-surface="ink"`；页面不设 `data-theme`，不提供主题切换。
-- **Token**：只消费 `--dndl-*`。不手改 `public/vendor/dndl4/{tokens.css,dndl.css,js/dndl.js,assets}`；固定层来自 `dreamnight-design` `5a03c98`。
+- **Token**：只消费 `--dndl-*`。不手改 `public/vendor/dndl4/{tokens.css,dndl.css,js/dndl.js,assets}`；固定层来自 `dreamnight-design` `44ae52b`。
 - **形状家族**：直角面板与 1px/2px 细线；无圆角、无切角、无渐变、无投影、无毛玻璃。区分层级依靠 4px 蓝/橙色条、2px 顶边与线宽。
 - **母题**：方形 live 信号、状态方块与时间轴刻度；没有装饰性无限运动。
 - **运动**：只有状态变化（进度条宽度、chevron 旋转），无入场重播；`prefers-reduced-motion` 下关闭过渡。

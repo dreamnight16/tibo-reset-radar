@@ -190,7 +190,7 @@ python tools/evaluate_forecast.py --fetch   # collect a fresh snapshot
 
 The frontend consumes **DNDL 4.0 (Arknights interface language)** from `dreamnight-design` without editing the fixed layer:
 
-- `public/vendor/dndl4/` holds the fixed layer copied from `dreamnight-design` branch `dndl-4.0` at commit `5a03c98` (`tokens.css`, `dndl.css`, `js/dndl.js`, `assets/icons.svg`, `mark.svg`, `favicon.svg`, `assets/fonts`), byte-identical to upstream. The old vendor tree is removed.
+- `public/vendor/dndl4/` holds the fixed layer copied from `dreamnight-design` branch `dndl-4.0` at commit `44ae52b` (`tokens.css`, `dndl.css`, `js/dndl.js`, `assets/icons.svg`, `mark.svg`, `favicon.svg`, `assets/fonts`), byte-identical to upstream. The old vendor tree is removed.
 - The page uses the DNDL 4.0 shell (ink topbar, ink page header, paper body, ink footer) and DNDL components; product layout lives in `rr-` classes and consumes only `var(--dndl-*)` roles.
 - Square corners (radius 0), three type roles (Noto Sans SC / Saira / IBM Plex Mono), control heights 24/30/36/44/48, no gradients, glass, blur or shadows; motion only explains state and honours `prefers-reduced-motion`.
 - Paper is the main surface; the topbar, page header and footer are explicit ink surfaces. There is no theme toggle.

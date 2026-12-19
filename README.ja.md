@@ -190,7 +190,7 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 
 フロントエンドは `dreamnight-design` の **DNDL 4.0（Arknights interface language）** を消費し、固定層は編集しません。
 
-- `public/vendor/dndl4/` の固定層は `dreamnight-design` の `dndl-4.0` ブランチ、コミット `5a03c98` からコピーしたものです（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`）。上流とバイト単位で同一で、旧 vendor ディレクトリは削除しました。
+- `public/vendor/dndl4/` の固定層は `dreamnight-design` の `dndl-4.0` ブランチ、コミット `44ae52b` からコピーしたものです（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`）。上流とバイト単位で同一で、旧 vendor ディレクトリは削除しました。
 - ページは DNDL 4.0 のシェル（インク色のトップバー、インク色のヘッダー、紙面の本文、インク色のフッター）と DNDL コンポーネントを使い、製品固有のレイアウトは `rr-` クラスに置いて `var(--dndl-*)` ロールだけを消費します。
 - 直角（角丸 0）、3 つの書体ロール（Noto Sans SC / Saira / IBM Plex Mono）、コントロール高 24/30/36/44/48。グラデーション、ガラス、ぼかし、影はなく、モーションは状態の説明に限り `prefers-reduced-motion` に対応します。
 - 紙面が主サーフェスで、トップバー・ヘッダー・フッターは明示的なインクサーフェスです。テーマ切替はありません。

@@ -1144,7 +1144,8 @@ button.dndl-pagination__item { cursor: pointer; }
   border-bottom: 1px solid var(--dndl-header-line);
 }
 .dndl-drawer__head .dndl-brand__name { color: var(--dndl-header-ink); }
-.dndl-drawer__head .dndl-btn { border-color: var(--dndl-header-line); color: var(--dndl-header-ink); }
+.dndl-drawer__head .dndl-btn { background: transparent; border-color: var(--dndl-header-line); color: var(--dndl-header-ink); }
+.dndl-drawer__head .dndl-btn:hover { background: var(--dndl-header-surface); border-color: var(--dndl-header-muted); color: var(--dndl-header-ink); }
 .dndl-drawer__nav { display: flex; flex-direction: column; padding: 12px 0; }
 .dndl-drawer__nav a {
   display: flex;

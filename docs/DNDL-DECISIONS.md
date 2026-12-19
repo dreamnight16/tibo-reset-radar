@@ -4,12 +4,12 @@ Tibo Reset Radar 的前端视觉迁移记录。固定层（tokens / 实现 / 脚
 
 ## 固定层
 
-来源：`dreamnight-design` 分支 `dndl-4.0`，提交 `5a03c9861a2e5826fb85a4c6bc4835d46731ead5`（215 个 Token 角色，已移除旧别名 `--dndl-signal*` 与 `--dndl-shadow-overlay`，浮层无阴影）。
+来源：`dreamnight-design` 分支 `dndl-4.0`，提交 `44ae52b`（215 个 Token 角色，已移除旧别名 `--dndl-signal*` 与 `--dndl-shadow-overlay`，浮层无阴影；该提交补上了抽屉标题栏关闭按钮的透明底色）。
 
 | 文件 | SHA-256 |
 | --- | --- |
 | `public/vendor/dndl4/tokens.css` | `211673D5C41E0CCF4B546F543DA29C0EF545FFD0CB921155BA00BD0A17AC8F92` |
-| `public/vendor/dndl4/dndl.css` | `08FA543BC07CA9C4846A0B8AE2D58C11936FE4BE13B0D21CD73892D1857EE4DD` |
+| `public/vendor/dndl4/dndl.css` | `CDA01DD2A4ED6D01903EBDD8DBE315F8796F58C682C1B96A26F600B6B605042D` |
 | `public/vendor/dndl4/js/dndl.js` | `C8F1EF54DA518A1460E7A276F2950AF12F0931C38D8F42AFB0E36B30C9631072` |
 | `public/vendor/dndl4/assets/icons.svg` | `C6A77DF5D0B39CB6FB1B8E24C5A587D76E7739EDA8D99EEACB05C2939380B96B` |
 | `public/vendor/dndl4/assets/mark.svg` | `81618F582BB6B98E4CD802165E7B9FC94C03370322F2F91BC2694F05E08AD8D7` |
@@ -30,7 +30,7 @@ Tibo Reset Radar 的前端视觉迁移记录。固定层（tokens / 实现 / 脚
 
 ## D-02 抽屉关闭按钮的固定层缺陷
 
-5a03c98 中 `.dndl-drawer__head .dndl-btn` 只覆盖了 `border-color` 与 `color`，基础 `.dndl-btn` 仍带 `background: var(--dndl-surface)`，导致深色抽屉头上的关闭按钮是白底白图标。页面侧不修改固定层，改用固定层已有的 `dndl-btn--ghost` 变体（透明底），关闭图标在终端带上可见。该问题已上报固定层维护方。
+5a03c98 中 `.dndl-drawer__head .dndl-btn` 只覆盖了 `border-color` 与 `color`，基础 `.dndl-btn` 仍带 `background: var(--dndl-surface)`，导致深色抽屉头上的关闭按钮是白底白图标。页面侧当时不改固定层，改用固定层已有的 `dndl-btn--ghost` 变体（透明底）。该缺陷已在固定层 `44ae52b` 修正（`.dndl-drawer__head .dndl-btn` 背景改为 transparent）；本仓库已同步该提交，保留 `dndl-btn--ghost` 语义不变。
 
 ## D-03 控件与标签
 
