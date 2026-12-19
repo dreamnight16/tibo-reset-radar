@@ -1,196 +1,241 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="paper">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
   <title>Tibo 重置雷达 · Codex 额度重置监测</title>
   <meta name="description" content="监测 Tibo（@thsottiaux）的 Codex 额度重置公告，用公开事件与历史间隔给出下一次重置窗口，并明确显示样本与不确定性。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 8h10M8 3v10' stroke='%23f2f1ea' stroke-width='1.5'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/vendor/dndl3/tokens.css" />
-  <link rel="stylesheet" href="/vendor/dndl3/dndl.css" />
+  <link rel="icon" href="/vendor/dndl4/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/dndl4/tokens.css" />
+  <link rel="stylesheet" href="/vendor/dndl4/dndl.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
-<body class="d3-app" data-product="lab">
-  <a class="d3-skip-link" href="#main">跳到主内容</a>
+<body>
+  <a class="dndl-skip-link" href="#main">跳到主内容</a>
 
-  <aside class="d3-rail" aria-label="品牌脊">
-    <span class="d3-rail__mark" aria-hidden="true">T</span>
-    <span class="d3-rail__label" aria-hidden="true">Tibo Reset Radar · monitor</span>
-    <nav class="d3-rail__index" aria-label="页面索引">
-      <a href="#predict-panel" aria-label="预测"><span class="rr-rail-num">01</span></a>
-      <a href="#status-panel" aria-label="状态"><span class="rr-rail-num">02</span></a>
-      <a href="#sweep-title" aria-label="时间线"><span class="rr-rail-num">03</span></a>
-      <a href="#events-title" aria-label="事件记录"><span class="rr-rail-num">04</span></a>
-      <a href="#alerts-panel" aria-label="告警"><span class="rr-rail-num">05</span></a>
-    </nav>
-    <span class="d3-rail__status rr-rail-status" aria-hidden="true"></span>
-  </aside>
-
-  <div class="d3-frame">
-    <header class="d3-topbar">
-      <a class="d3-topbar__brand" href="/">Tibo <span class="rr-brand-sub">RESET RADAR / MONITOR</span></a>
-      <nav class="d3-topbar__nav" aria-label="主导航">
-        <a class="d3-topbar__link" href="#predict-panel"><span class="rr-nav-label">01 预测</span></a>
-        <a class="d3-topbar__link" href="#status-panel"><span class="rr-nav-label">02 状态</span></a>
-        <a class="d3-topbar__link" href="#sweep-title"><span class="rr-nav-label">03 时间线</span></a>
-        <a class="d3-topbar__link" href="#events-title"><span class="rr-nav-label">04 台账</span></a>
-        <a class="d3-topbar__link" href="#model-title"><span class="rr-nav-label">05 依据</span></a>
+  <header class="dndl-topbar" data-surface="ink">
+    <div class="dndl-container dndl-container--wide dndl-topbar__inner">
+      <a class="dndl-brand" href="/" aria-label="Tibo 重置雷达">
+        <img class="dndl-brand__mark" src="/vendor/dndl4/assets/mark.svg" width="28" height="28" alt="" />
+        <span class="dndl-brand__name">Tibo</span>
+        <span class="dndl-brand__sub">Reset Radar</span>
+      </a>
+      <nav class="dndl-nav" aria-label="主导航">
+        <a class="dndl-nav__link" href="#predict-panel">预测</a>
+        <a class="dndl-nav__link" href="#status-panel">状态</a>
+        <a class="dndl-nav__link" href="#sweep-title">时间线</a>
+        <a class="dndl-nav__link" href="#events-title">台账</a>
+        <a class="dndl-nav__link" href="#model-title">依据</a>
       </nav>
-      <span class="d3-topbar__spacer"></span>
-      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
-    </header>
-
-    <main id="main" class="d3-page rr-main">
-      <div class="rr-toolbar">
-        <span class="rr-live" id="live-indicator" data-state="loading">
-          <i class="rr-live__sq" aria-hidden="true"></i>
-          <span id="live-text">连接中</span>
-        </span>
-        <span class="rr-updated mono" id="last-updated">更新于 —</span>
-        <span class="rr-toolbar__spacer"></span>
-        <button class="d3-btn d3-btn--outline d3-btn--sm rr-refresh" id="refresh-btn" type="button">
-          <span class="rr-btn-long">刷新数据</span><span class="rr-btn-short">刷新</span>
+      <div class="dndl-topbar__tools">
+        <span class="dndl-topbar__rev">第三方监测</span>
+        <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
+          <svg aria-hidden="true" focusable="false"><use href="/vendor/dndl4/assets/icons.svg#i-menu"></use></svg>
         </button>
       </div>
+    </div>
+  </header>
 
-      <div class="rr-error" id="connection-note" role="alert" hidden>
-        <span>无法连接本地服务。页面不会用旧数据冒充本次结果。</span>
-        <button class="d3-btn d3-btn--ghost d3-btn--sm" id="retry-inline" type="button">重试</button>
-      </div>
+  <dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
+    <div class="dndl-drawer__head">
+      <span class="dndl-brand__name">Tibo</span>
+      <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-btn--ghost" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
+        <svg aria-hidden="true" focusable="false"><use href="/vendor/dndl4/assets/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <nav class="dndl-drawer__nav" aria-label="移动端导航">
+      <a href="#predict-panel">预测</a>
+      <a href="#status-panel">状态</a>
+      <a href="#sweep-title">时间线</a>
+      <a href="#events-title">台账</a>
+      <a href="#model-title">依据</a>
+    </nav>
+    <div class="dndl-drawer__foot">Tibo 重置雷达 · 第三方监测</div>
+  </dialog>
 
-      <section class="rr-hero" aria-labelledby="page-title">
-        <div class="rr-intro">
-          <p class="d3-kicker">MONITOR / CODEX QUOTA · 第三方监测</p>
-          <h1 class="rr-wordmark" id="page-title">Reset Radar</h1>
-          <p class="rr-lede">
+  <main id="main">
+    <header class="rr-head" data-surface="ink">
+      <div class="dndl-container rr-head__inner">
+        <div class="rr-head__main">
+          <span class="dndl-kicker">第三方监测 · Codex 额度重置</span>
+          <h1 class="rr-head__title" id="page-title">Reset Radar</h1>
+          <p class="rr-head__sub">
             Tibo 按下重置键的时刻会改变 Codex 的额度窗口。这里把公开事件、历史间隔和下一次窗口放在同一张证据板上，先看样本，再看结论。
           </p>
-          <div class="rr-intro-meta">
-            <span><b>SOURCE</b> aihot.news / codex-reset</span>
-            <span><b>METHOD</b> lognormal conditional survival</span>
-            <span><b>STATUS</b> third-party, not OpenAI</span>
+        </div>
+        <div class="rr-head__side">
+          <dl class="rr-head__facts">
+            <div><dt>数据源</dt><dd>aihot.news / codex-reset</dd></div>
+            <div><dt>方法</dt><dd>lognormal conditional survival</dd></div>
+            <div><dt>性质</dt><dd>第三方，非 OpenAI</dd></div>
+          </dl>
+          <div class="rr-toolbar">
+            <span class="rr-live" id="live-indicator" data-state="loading">
+              <i class="rr-live__sq" aria-hidden="true"></i>
+              <span id="live-text">连接中</span>
+            </span>
+            <span class="rr-updated" id="last-updated">更新于 —</span>
+            <button class="dndl-btn dndl-btn--primary rr-refresh" id="refresh-btn" type="button">
+              <svg aria-hidden="true" focusable="false"><use href="/vendor/dndl4/assets/icons.svg#i-refresh"></use></svg>
+              <span class="rr-btn-long">刷新数据</span><span class="rr-btn-short">刷新</span>
+            </button>
           </div>
         </div>
+      </div>
+    </header>
 
-        <article class="rr-forecast" id="predict-panel" data-mode="loading" aria-label="下一次重置窗口预测">
-          <div class="rr-forecast-top">
-            <p class="rr-forecast-label mono">下一次重置 / forecast</p>
-            <div class="rr-chips">
-              <span class="d3-chip d3-chip--sm rr-phase" id="predict-phase">阶段 · —</span>
-              <span class="d3-chip d3-chip--sm rr-confidence" id="predict-confidence" title="置信度标签只反映样本量与离散度，不是校准概率">置信 · —</span>
+    <div class="dndl-container rr-main">
+      <div class="dndl-note dndl-note--danger rr-error" id="connection-note" role="alert" hidden>
+        <svg aria-hidden="true" focusable="false"><use href="/vendor/dndl4/assets/icons.svg#i-alert"></use></svg>
+        <p class="dndl-note__body">无法连接本地服务。页面不会用旧数据冒充本次结果。</p>
+        <button class="dndl-btn dndl-btn--outline dndl-btn--sm" id="retry-inline" type="button">重试</button>
+      </div>
+
+      <section class="rr-kpis" aria-label="近 90 天统计">
+        <div class="dndl-stat-grid">
+          <div class="dndl-stat"><span class="dndl-stat__label">额度重置</span><div class="dndl-stat__value"><span id="stat-resets">—</span></div></div>
+          <div class="dndl-stat"><span class="dndl-stat__label">发重置卡</span><div class="dndl-stat__value"><span id="stat-cards">—</span></div></div>
+          <div class="dndl-stat"><span class="dndl-stat__label">中位间隔</span><div class="dndl-stat__value"><span id="stat-median">—</span></div></div>
+          <div class="dndl-stat"><span class="dndl-stat__label">确认样本</span><div class="dndl-stat__value"><span id="stat-samples">—</span></div></div>
+        </div>
+      </section>
+
+      <section class="rr-overview">
+        <article class="dndl-panel dndl-panel--accent rr-forecast" id="predict-panel" data-mode="loading" aria-labelledby="forecast-title">
+          <div class="dndl-panel__head">
+            <span class="dndl-panel__title" id="forecast-title">下一次重置窗口</span>
+            <span class="dndl-panel__meta">经验推断</span>
+          </div>
+          <div class="dndl-panel__body">
+            <div class="rr-forecast-top">
+              <span class="dndl-tag rr-phase" id="predict-phase">阶段 · —</span>
+              <span class="dndl-tag rr-confidence" id="predict-confidence" title="置信度标签只反映样本量与离散度，不是校准概率">置信 · —</span>
             </div>
+            <p class="rr-forecast-window" id="predict-window">读取中…</p>
+            <p class="rr-forecast-sub" id="predict-sub">首次采集可能需要数十秒</p>
+            <div class="rr-probs" id="prob-list" aria-label="未来窗口概率"></div>
           </div>
-          <p class="rr-forecast-window" id="predict-window">读取中…</p>
-          <p class="rr-forecast-sub" id="predict-sub">首次采集可能需要数十秒</p>
-
-          <div class="rr-probs" id="prob-list" aria-label="未来窗口概率"></div>
-
-          <div class="rr-forecast-foot">
+          <div class="dndl-panel__foot rr-forecast-foot">
             <p class="rr-note" id="predict-note">预测为基于历史数据的经验推断，非 OpenAI 官方承诺。</p>
-            <p class="mono rr-forecast-source">empirical / not official</p>
+            <span class="rr-forecast-source">非官方推断</span>
+          </div>
+        </article>
+
+        <article class="dndl-panel rr-status" id="status-panel" data-state="loading" aria-labelledby="status-title">
+          <div class="dndl-panel__head">
+            <span class="rr-status-mark" aria-hidden="true"></span>
+            <span class="dndl-panel__title rr-status-title" id="status-title">当前状态</span>
+            <span class="dndl-panel__meta">以 Tibo 发言为准</span>
+          </div>
+          <div class="dndl-panel__body">
+            <p class="rr-status-headline" id="status-headline">—</p>
+            <p class="rr-status-detail" id="status-detail">—</p>
+            <dl class="rr-status-facts">
+              <div><dt>距上次重置</dt><dd id="fact-elapsed">—</dd></div>
+              <div><dt>上次重置</dt><dd id="fact-last">—</dd></div>
+            </dl>
           </div>
         </article>
       </section>
 
-      <section class="rr-brief" aria-label="当前状态与近 90 天统计">
-        <article class="rr-status" id="status-panel" data-state="idle">
-          <div class="rr-status-head">
-            <span class="rr-orbit" aria-hidden="true"></span>
-            <p class="mono">当前状态 / status</p>
-          </div>
-          <p class="rr-status-headline" id="status-headline">—</p>
-          <p class="rr-status-detail" id="status-detail">—</p>
-          <dl class="rr-status-facts">
-            <div><dt>距上次重置</dt><dd id="fact-elapsed">—</dd></div>
-            <div><dt>上次重置</dt><dd id="fact-last">—</dd></div>
-          </dl>
-        </article>
-
-        <dl class="rr-statline" aria-label="近 90 天统计">
-          <div><dt>额度重置</dt><dd id="stat-resets">—</dd></div>
-          <div><dt>发重置卡</dt><dd id="stat-cards">—</dd></div>
-          <div><dt>中位间隔</dt><dd id="stat-median">—</dd></div>
-          <div><dt>确认样本</dt><dd id="stat-samples">—</dd></div>
-        </dl>
-      </section>
-
-      <section class="rr-band rr-sweep" aria-labelledby="sweep-title">
-        <div class="rr-band-head">
-          <div>
-            <p class="d3-kicker">时间背景 / 30 days</p>
-            <h2 class="rr-h2" id="sweep-title">最近 30 天</h2>
-          </div>
-          <ul class="rr-legend" aria-label="事件颜色图例">
-            <li><i class="rr-dot rr-dot--quota"></i>额度重置</li>
-            <li><i class="rr-dot rr-dot--confirmed"></i>重置确认</li>
-            <li><i class="rr-dot rr-dot--card"></i>重置卡</li>
-            <li><i class="rr-dot rr-dot--inferred"></i>推算</li>
+      <section class="dndl-panel rr-sweep" aria-labelledby="sweep-title">
+        <div class="dndl-panel__head rr-sweep-head">
+          <span class="dndl-panel__title" id="sweep-title">最近 30 天</span>
+          <ul class="rr-legend" aria-label="事件类型图例">
+            <li><i class="rr-dot rr-dot--quota" aria-hidden="true"></i>额度重置</li>
+            <li><i class="rr-dot rr-dot--confirmed" aria-hidden="true"></i>重置确认</li>
+            <li><i class="rr-dot rr-dot--card" aria-hidden="true"></i>重置卡</li>
+            <li><i class="rr-dot rr-dot--inferred" aria-hidden="true"></i>推算</li>
           </ul>
         </div>
-        <p class="rr-scroll-hint mono">窄屏在带内横向滑动 · 保留 30 列</p>
-        <div class="rr-timeline-wrap">
-          <ol class="rr-timeline" id="timeline" aria-label="最近 30 天已记录事件"></ol>
+        <div class="dndl-panel__body">
+          <div class="rr-timeline-wrap">
+            <ol class="rr-timeline" id="timeline" aria-label="最近 30 天已记录事件"><li class="rr-empty">正在读取 30 天记录…</li></ol>
+          </div>
         </div>
       </section>
 
       <section class="rr-body">
         <div class="rr-col">
-          <article class="rr-object rr-signal" aria-labelledby="signal-title">
-            <div class="rr-object-head">
-              <h2 class="rr-h2" id="signal-title">最新动态</h2>
-              <span class="mono">upstream</span>
+          <article class="dndl-panel rr-signal" aria-labelledby="signal-title">
+            <div class="dndl-panel__head">
+              <span class="dndl-panel__title" id="signal-title">最新动态</span>
+              <span class="dndl-panel__meta">上游原文</span>
             </div>
-            <div id="latest-post" class="rr-post"></div>
+            <div class="dndl-panel__body">
+              <div id="latest-post" class="rr-post"><p class="rr-empty">正在读取最新动态…</p></div>
+            </div>
           </article>
 
-          <article class="rr-object rr-evidence" aria-labelledby="model-title">
-            <div class="rr-object-head">
-              <h2 class="rr-h2" id="model-title">预测依据</h2>
-              <span class="mono">sample &amp; dispersion</span>
+          <article class="dndl-panel rr-evidence" aria-labelledby="model-title">
+            <div class="dndl-panel__head">
+              <span class="dndl-panel__title" id="model-title">预测依据</span>
+              <span class="dndl-panel__meta">样本与离散度</span>
             </div>
-            <dl class="rr-model-facts">
-              <div><dt>样本</dt><dd id="model-samples">—</dd></div>
-              <div><dt>中位间隔</dt><dd id="model-median">—</dd></div>
-              <div><dt>平均间隔</dt><dd id="model-mean">—</dd></div>
-              <div><dt>波动</dt><dd id="model-std">—</dd></div>
-            </dl>
-            <div class="rr-dist-head"><span class="mono">间隔分布 / days</span><span class="mono">每个柱 = 一次确认间隔</span></div>
-            <ol class="rr-dist" id="model-dist" aria-label="确认重置间隔分布"></ol>
-            <ul class="rr-notes" id="model-notes"></ul>
+            <div class="dndl-panel__body">
+              <dl class="rr-model-facts">
+                <div><dt>样本</dt><dd id="model-samples">—</dd></div>
+                <div><dt>中位间隔</dt><dd id="model-median">—</dd></div>
+                <div><dt>平均间隔</dt><dd id="model-mean">—</dd></div>
+                <div><dt>波动</dt><dd id="model-std">—</dd></div>
+              </dl>
+              <div class="rr-dist-head"><span>间隔分布 / 天</span><span>每个柱 = 一次确认间隔</span></div>
+              <ol class="rr-dist" id="model-dist" aria-label="确认重置间隔分布"><li class="rr-dist-empty">正在读取间隔样本…</li></ol>
+              <ul class="rr-notes" id="model-notes"></ul>
+            </div>
           </article>
         </div>
 
-        <article class="rr-object rr-ledger" aria-labelledby="events-title">
-          <div class="rr-object-head">
-            <div>
-              <h2 class="rr-h2" id="events-title">事件记录</h2>
-              <p class="rr-object-sub">按日期倒序；点击一行在原位展开来源与属性。</p>
-            </div>
-            <span class="mono" id="events-count">—</span>
+        <article class="dndl-panel rr-ledger" aria-labelledby="events-title">
+          <div class="dndl-panel__head">
+            <span class="dndl-panel__title" id="events-title">事件记录</span>
+            <span class="dndl-panel__meta" id="events-count">—</span>
           </div>
-          <ol class="rr-events" id="events"></ol>
-          <button class="d3-btn d3-btn--ghost d3-btn--sm rr-more" id="events-more" type="button" hidden>显示更多事件</button>
+          <div class="dndl-panel__body">
+            <p class="rr-object-sub">按日期倒序；点击一行在原位展开来源与属性。</p>
+            <ol class="rr-events" id="events"><li class="rr-empty">正在读取事件记录…</li></ol>
+            <button class="dndl-btn dndl-btn--outline dndl-btn--sm rr-more" id="events-more" type="button" hidden>显示更多事件</button>
+          </div>
         </article>
       </section>
 
-      <section class="rr-band rr-alerts" aria-labelledby="alerts-title" id="alerts-panel" hidden>
-        <div class="rr-band-head">
-          <h2 class="rr-h2" id="alerts-title">告警记录</h2>
-          <span class="mono">health &amp; source</span>
+      <section class="dndl-panel rr-alerts" id="alerts-panel" aria-labelledby="alerts-title" hidden>
+        <div class="dndl-panel__head">
+          <span class="dndl-panel__title" id="alerts-title">告警记录</span>
+          <span class="dndl-panel__meta">来源状态</span>
         </div>
-        <ol class="rr-alert-list" id="alerts"></ol>
+        <div class="dndl-panel__body">
+          <ol class="rr-alert-list" id="alerts"></ol>
+        </div>
       </section>
+    </div>
+  </main>
 
-      <footer class="rr-footer" role="contentinfo">
-        <p id="source-line">数据源：—</p>
-        <p class="rr-fineprint">本项目为第三方监测工具，与 OpenAI 无关。预测为公开历史数据上的经验推断，请以 Tibo 的官方发言与你在 Codex 内的实际用量为准；置信度标签不是校准概率。</p>
-        <p class="rr-fineprint mono" id="health-line">—</p>
-      </footer>
-    </main>
-  </div>
+  <footer class="dndl-footer" data-surface="ink">
+    <div class="dndl-container">
+      <div class="dndl-footer__grid">
+        <div>
+          <div class="dndl-footer__title">Tibo Reset Radar</div>
+          <p class="dndl-footer__desc">本项目为第三方监测工具，与 OpenAI 无关。预测为公开历史数据上的经验推断，请以 Tibo 的官方发言与你在 Codex 内的实际用量为准；置信度标签不是校准概率。</p>
+        </div>
+        <div>
+          <div class="dndl-footer__title">数据源</div>
+          <p class="rr-foot-line" id="source-line">数据源：—</p>
+        </div>
+        <div>
+          <div class="dndl-footer__title">运行状态</div>
+          <p class="rr-foot-line" id="health-line">—</p>
+        </div>
+      </div>
+      <div class="dndl-footer__bar">
+        <span>Tibo Reset Radar</span>
+        <span>第三方监测 · 非 OpenAI</span>
+        <span>DNDL 4.0</span>
+      </div>
+    </div>
+  </footer>
 
-  <script src="/vendor/dndl3/js/dndl.js" defer></script>
+  <script src="/vendor/dndl4/js/dndl.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

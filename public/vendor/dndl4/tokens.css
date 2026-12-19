@@ -1,0 +1,392 @@
+/* ==========================================================================
+   DNDL 4.0 — Design Tokens
+   Direction: Arknights interface grammar (PRTS Design primary; ak-ui,
+   zhou-flavor-design, arknights-ui secondary). Archive mode + terminal mode,
+   one grammar. Values live here; implementation in dndl.css; rules in SPEC.md.
+   Code license basis: MIT (see THIRD-PARTY.md). No game art or official fonts.
+   ========================================================================== */
+
+:root {
+  /* --- Primitive palette (Arknights game/site grey, blue, yellow, status) -- */
+  --dndl-gray-0: #ffffff;
+  --dndl-gray-50: #f5f5f5;
+  --dndl-gray-100: #ebebeb;
+  --dndl-gray-200: #d2d2d2;
+  --dndl-gray-300: #b1b1b1;
+  --dndl-gray-400: #8d8d8d;
+  --dndl-gray-500: #626262;
+  --dndl-gray-600: #535353;
+  --dndl-gray-700: #3b3b3b;
+  --dndl-gray-800: #313131;
+  --dndl-gray-850: #272727;
+  --dndl-gray-900: #1d1f20;
+  --dndl-gray-950: #181818;
+  --dndl-black: #0f0f10;
+  --dndl-cyan-200: #7ee5ff;
+  --dndl-cyan-300: #5ddcff;
+  --dndl-cyan-400: #22bbff;
+  --dndl-cyan-500: #18d1ff;
+  --dndl-blue-400: #00b0ff;
+  --dndl-blue-500: #0098dc;
+  --dndl-blue-600: #0075a9;
+  --dndl-blue-700: #005a82;
+  --dndl-yellow-400: #ffe75a;
+  --dndl-yellow-500: #ffd800;
+  --dndl-yellow-600: #ffc90e;
+  --dndl-yellow-700: #eab841;
+  --dndl-lime-400: #caec46;
+  --dndl-lime-500: #c8eb21;
+  --dndl-lime-600: #8fc31f;
+  --dndl-orange-400: #ff9433;
+  --dndl-orange-500: #f49800;
+  --dndl-orange-600: #e5622b;
+  --dndl-red-400: #ff6237;
+  --dndl-red-500: #d83c3c;
+  --dndl-red-600: #c82a36;
+  --dndl-red-700: #a40000;
+  --dndl-red-800: #711111;
+  --dndl-green-400: #4ffaa5;
+  --dndl-green-500: #2fac78;
+  --dndl-purple-400: #bf96ed;
+  --dndl-purple-500: #9266b2;
+
+  /* --- Typography --------------------------------------------------------- */
+  --dndl-font-display: "Saira", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --dndl-font-sans: "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --dndl-font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  --dndl-fw-regular: 400;
+  --dndl-fw-medium: 500;
+  --dndl-fw-semibold: 600;
+  --dndl-fw-bold: 700;
+  --dndl-fw-heavy: 800;
+  --dndl-fw-black: 900;
+
+  /* Saira variable width axis: labels 88%, display 82%, normal 100% */
+  --dndl-wdth-label: 92%;
+  --dndl-wdth-display: 84%;
+
+  --dndl-fs-11: 0.6875rem;
+  --dndl-fs-12: 0.75rem;
+  --dndl-fs-13: 0.8125rem;
+  --dndl-fs-14: 0.875rem;
+  --dndl-fs-15: 0.9375rem;
+  --dndl-fs-16: 1rem;
+  --dndl-fs-17: 1.0625rem;
+  --dndl-fs-18: 1.125rem;
+  --dndl-fs-20: 1.25rem;
+  --dndl-fs-22: 1.375rem;
+  --dndl-fs-24: 1.5rem;
+  --dndl-fs-26: 1.625rem;
+  --dndl-fs-32: 2rem;
+  --dndl-fs-40: 2.5rem;
+  --dndl-fs-48: 3rem;
+  --dndl-fs-56: 3.5rem;
+  --dndl-fs-64: 4rem;
+  --dndl-fs-display: clamp(2.5rem, 5.4vw, 3.5rem);
+  --dndl-fs-title: clamp(1.625rem, 3vw, 2rem);
+  --dndl-fs-section: clamp(1.25rem, 2.2vw, 1.5rem);
+
+  --dndl-lh-tight: 1.1;
+  --dndl-lh-display: 1.05;
+  --dndl-lh-heading: 1.25;
+  --dndl-lh-ui: 1.45;
+  --dndl-lh-body: 1.7;
+
+  --dndl-track-display: -0.02em;
+  --dndl-track-tight: 0.01em;
+  --dndl-track-label: 0.14em;
+  --dndl-track-caps: 0.08em;
+  --dndl-track-mono: 0.02em;
+  --dndl-measure: 40em;
+
+  /* --- Layout ------------------------------------------------------------- */
+  --dndl-max: 1240px;
+  --dndl-max-wide: 1440px;
+  --dndl-gutter: 24px;
+  --dndl-gutter-sm: 16px;
+  --dndl-topbar: 56px;
+  --dndl-topbar-sm: 52px;
+  --dndl-rail: 200px;
+  --dndl-toc: 200px;
+  --dndl-grid-gap: 24px;
+  --dndl-grid-gap-lg: 32px;
+  --dndl-section: 48px;
+
+  /* --- Space (4px base) --------------------------------------------------- */
+  --dndl-space-1: 4px;
+  --dndl-space-2: 8px;
+  --dndl-space-3: 12px;
+  --dndl-space-4: 16px;
+  --dndl-space-5: 20px;
+  --dndl-space-6: 24px;
+  --dndl-space-7: 32px;
+  --dndl-space-8: 40px;
+  --dndl-space-9: 48px;
+  --dndl-space-10: 64px;
+  --dndl-space-11: 80px;
+  --dndl-space-12: 96px;
+  --dndl-space-13: 128px;
+
+  /* --- Geometry: square by default; no cut corners, no diagonal bands ----- */
+  --dndl-radius: 0px;
+  --dndl-radius-sm: 2px;
+  --dndl-radius-pill: 999px;
+  --dndl-border: 1px;
+  --dndl-border-strong: 2px;
+  --dndl-bar: 4px;
+  --dndl-bar-lg: 8px;
+  --dndl-strip: 3px;
+  --dndl-corner: 10px;
+  --dndl-stripe-size: 8px;
+  --dndl-halftone-size: 6px;
+  --dndl-grid-size: 32px;
+
+  /* --- Controls ----------------------------------------------------------- */
+  --dndl-control-xs: 24px;
+  --dndl-control-sm: 30px;
+  --dndl-control-md: 36px;
+  --dndl-control-lg: 44px;
+  --dndl-control-xl: 48px;
+  --dndl-control-pad: 16px;
+  --dndl-icon-xs: 14px;
+  --dndl-icon-sm: 16px;
+  --dndl-icon-md: 20px;
+  --dndl-icon-lg: 24px;
+  --dndl-icon-xl: 32px;
+  --dndl-target: 44px;
+
+  /* --- Motion: short, grounded, no bounce --------------------------------- */
+  --dndl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dndl-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --dndl-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dndl-ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
+  --dndl-dur-instant: 80ms;
+  --dndl-dur-fast: 150ms;
+  --dndl-dur-base: 250ms;
+  --dndl-dur-slow: 400ms;
+
+  /* --- Layers ------------------------------------------------------------- */
+  --dndl-z-base: 0;
+  --dndl-z-sticky: 200;
+  --dndl-z-header: 1000;
+  --dndl-z-overlay: 1500;
+  --dndl-z-dialog: 2000;
+  --dndl-z-toast: 3000;
+  --dndl-z-tooltip: 4000;
+
+  /* --- Command bar: near-black on both grounds (signature chrome) --------- */
+  --dndl-header-bg: #1d1f20;
+  --dndl-header-surface: #272727;
+  --dndl-header-surface-hover: #313131;
+  --dndl-header-ink: #f0f0f0;
+  --dndl-header-muted: #b1b1b1;
+  --dndl-header-line: #3b3b3b;
+  --dndl-header-blue: #0098dc;
+  --dndl-header-cyan: #18d1ff;
+  --dndl-header-yellow: #ffd800;
+
+  --dndl-focus-ring: 2px;
+  --dndl-focus-offset: 2px;
+}
+
+/* --- Archive mode · light (default) --------------------------------------- */
+:root {
+  color-scheme: light;
+  --dndl-canvas: #f5f5f5;
+  --dndl-surface: #ffffff;
+  --dndl-surface-raised: #ffffff;
+  --dndl-surface-sunken: #ebebeb;
+  --dndl-surface-inset: #eef0f1;
+  --dndl-hover: rgba(0, 0, 0, 0.05);
+  --dndl-active: rgba(0, 0, 0, 0.09);
+  --dndl-ink: #1d1f20;
+  --dndl-ink-secondary: #454647;
+  --dndl-ink-muted: #626262;
+  --dndl-ink-subtle: #8d8d8d;
+  --dndl-ink-disabled: #b1b1b1;
+  --dndl-ink-inverse: #ffffff;
+  --dndl-line: #d9dbdc;
+  --dndl-line-strong: #b1b1b1;
+  --dndl-line-soft: #e8eaeb;
+  --dndl-line-inverse: #3b3b3b;
+
+  --dndl-accent: #0098dc;
+  --dndl-accent-hover: #0075a9;
+  --dndl-accent-fg: #ffffff;
+  --dndl-primary: #0075a9;
+  --dndl-primary-hover: #005a82;
+  --dndl-on-primary: #ffffff;
+  --dndl-accent-soft: rgba(0, 152, 220, 0.10);
+  --dndl-accent-muted: rgba(0, 152, 220, 0.28);
+  --dndl-link: #0072a8;
+  --dndl-link-hover: #005a82;
+  --dndl-mark-bg: rgba(0, 152, 220, 0.14);
+
+  --dndl-yellow: #ffd800;
+  --dndl-yellow-soft: rgba(255, 216, 0, 0.16);
+  --dndl-on-yellow: #1d1f20;
+  --dndl-success: #17764d;
+  --dndl-success-soft: rgba(47, 172, 120, 0.12);
+  --dndl-warning: #8f5b00;
+  --dndl-warning-soft: rgba(244, 152, 0, 0.14);
+  --dndl-danger: #c8102e;
+  --dndl-danger-soft: rgba(200, 42, 54, 0.10);
+  --dndl-danger-fill: #c82a36;
+  --dndl-danger-fill-hover: #a40000;
+  --dndl-on-danger: #ffffff;
+  --dndl-info: #0072a8;
+  --dndl-info-soft: rgba(0, 152, 220, 0.10);
+
+  --dndl-focus: #0098dc;
+  --dndl-selection: rgba(0, 152, 220, 0.25);
+  --dndl-overlay: rgba(15, 15, 16, 0.60);
+  --dndl-shadow: none;
+  --dndl-panel-head-bg: #f5f5f5;
+  --dndl-panel-head-ink: #1d1f20;
+  --dndl-code-bg: #1d1f20;
+  --dndl-code-ink: #f0f0f0;
+  --dndl-code-comment: #9aa0a6;
+  --dndl-code-kw: #18d1ff;
+  --dndl-code-str: #caec46;
+  --dndl-grid-line: rgba(0, 0, 0, 0.06);
+  --dndl-halftone: rgba(0, 0, 0, 0.18);
+  --dndl-stripe: rgba(0, 0, 0, 0.08);
+  --dndl-scrollbar: #c4c6c8;
+  --dndl-scrollbar-track: transparent;
+}
+
+/* --- Terminal mode · dark; [data-surface="ink"] applies it to a block ----- */
+:root[data-theme="dark"],
+[data-surface="ink"] {
+  color-scheme: dark;
+  --dndl-canvas: #0f0f10;
+  --dndl-surface: #1a1b1c;
+  --dndl-surface-raised: #232425;
+  --dndl-surface-sunken: #141516;
+  --dndl-surface-inset: #0c0d0e;
+  --dndl-hover: rgba(255, 255, 255, 0.06);
+  --dndl-active: rgba(255, 255, 255, 0.11);
+  --dndl-ink: #f0f0f0;
+  --dndl-ink-secondary: #c9c9c9;
+  --dndl-ink-muted: #8d8d8d;
+  --dndl-ink-subtle: #6f7071;
+  --dndl-ink-disabled: #4a4b4c;
+  --dndl-ink-inverse: #1d1f20;
+  --dndl-line: #2f3133;
+  --dndl-line-strong: #4a4c4f;
+  --dndl-line-soft: #262729;
+  --dndl-line-inverse: #d9dbdc;
+
+  --dndl-accent: #18d1ff;
+  --dndl-accent-hover: #7ee5ff;
+  --dndl-accent-fg: #000000;
+  --dndl-primary: #18d1ff;
+  --dndl-primary-hover: #7ee5ff;
+  --dndl-on-primary: #000000;
+  --dndl-accent-soft: rgba(24, 209, 255, 0.10);
+  --dndl-accent-muted: rgba(24, 209, 255, 0.30);
+  --dndl-link: #5ddcff;
+  --dndl-link-hover: #7ee5ff;
+  --dndl-mark-bg: rgba(24, 209, 255, 0.20);
+
+
+  --dndl-yellow: #ffd800;
+  --dndl-yellow-soft: rgba(255, 216, 0, 0.14);
+  --dndl-on-yellow: #000000;
+  --dndl-success: #4fd18f;
+  --dndl-success-soft: rgba(47, 172, 120, 0.14);
+  --dndl-warning: #ffb340;
+  --dndl-warning-soft: rgba(244, 152, 0, 0.14);
+  --dndl-danger: #ff5c5c;
+  --dndl-danger-soft: rgba(216, 60, 60, 0.14);
+  --dndl-danger-fill: #c82a36;
+  --dndl-danger-fill-hover: #a40000;
+  --dndl-on-danger: #ffffff;
+  --dndl-info: #5ddcff;
+  --dndl-info-soft: rgba(24, 209, 255, 0.10);
+
+  --dndl-focus: #18d1ff;
+  --dndl-selection: rgba(24, 209, 255, 0.28);
+  --dndl-overlay: rgba(0, 0, 0, 0.70);
+  --dndl-shadow: none;
+  --dndl-panel-head-bg: #232425;
+  --dndl-panel-head-ink: #f0f0f0;
+  --dndl-code-bg: #0c0d0e;
+  --dndl-code-ink: #f0f0f0;
+  --dndl-code-comment: #8d8d8d;
+  --dndl-code-kw: #18d1ff;
+  --dndl-code-str: #caec46;
+  --dndl-grid-line: rgba(255, 255, 255, 0.06);
+  --dndl-halftone: rgba(255, 255, 255, 0.16);
+  --dndl-stripe: rgba(255, 255, 255, 0.10);
+  --dndl-scrollbar: #4a4c4f;
+  --dndl-scrollbar-track: transparent;
+}
+
+/* A dark block inside a dark page stays dark; a light block inside dark page
+   declares data-surface="paper" and takes the archive palette. */
+:root[data-theme="dark"] [data-surface="paper"] {
+  color-scheme: light;
+  --dndl-canvas: #f5f5f5;
+  --dndl-surface: #ffffff;
+  --dndl-surface-raised: #ffffff;
+  --dndl-surface-sunken: #ebebeb;
+  --dndl-surface-inset: #eef0f1;
+  --dndl-hover: rgba(0, 0, 0, 0.05);
+  --dndl-active: rgba(0, 0, 0, 0.09);
+  --dndl-ink: #1d1f20;
+  --dndl-ink-secondary: #454647;
+  --dndl-ink-muted: #626262;
+  --dndl-ink-subtle: #8d8d8d;
+  --dndl-ink-disabled: #b1b1b1;
+  --dndl-ink-inverse: #ffffff;
+  --dndl-line: #d9dbdc;
+  --dndl-line-strong: #b1b1b1;
+  --dndl-line-soft: #e8eaeb;
+  --dndl-accent: #0098dc;
+  --dndl-accent-hover: #0075a9;
+  --dndl-accent-fg: #ffffff;
+  --dndl-primary: #0075a9;
+  --dndl-primary-hover: #005a82;
+  --dndl-on-primary: #ffffff;
+  --dndl-accent-soft: rgba(0, 152, 220, 0.10);
+  --dndl-accent-muted: rgba(0, 152, 220, 0.28);
+  --dndl-link: #0072a8;
+  --dndl-link-hover: #005a82;
+  --dndl-mark-bg: rgba(0, 152, 220, 0.14);
+  --dndl-yellow: #ffd800;
+  --dndl-yellow-soft: rgba(255, 216, 0, 0.16);
+  --dndl-on-yellow: #1d1f20;
+  --dndl-success: #17764d;
+  --dndl-success-soft: rgba(47, 172, 120, 0.12);
+  --dndl-warning: #8f5b00;
+  --dndl-warning-soft: rgba(244, 152, 0, 0.14);
+  --dndl-danger: #c8102e;
+  --dndl-danger-soft: rgba(200, 42, 54, 0.10);
+  --dndl-danger-fill: #c82a36;
+  --dndl-danger-fill-hover: #a40000;
+  --dndl-on-danger: #ffffff;
+  --dndl-info: #0072a8;
+  --dndl-info-soft: rgba(0, 152, 220, 0.10);
+  --dndl-focus: #0098dc;
+  --dndl-selection: rgba(0, 152, 220, 0.25);
+  --dndl-overlay: rgba(15, 15, 16, 0.60);
+  --dndl-panel-head-bg: #f5f5f5;
+  --dndl-panel-head-ink: #1d1f20;
+  --dndl-code-bg: #1d1f20;
+  --dndl-code-ink: #f0f0f0;
+  --dndl-code-comment: #9aa0a6;
+  --dndl-code-kw: #18d1ff;
+  --dndl-code-str: #caec46;
+  --dndl-grid-line: rgba(0, 0, 0, 0.06);
+  --dndl-halftone: rgba(0, 0, 0, 0.18);
+  --dndl-stripe: rgba(0, 0, 0, 0.08);
+  --dndl-scrollbar: #c4c6c8;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --dndl-fs-display: 2.5rem;
+  }
+}

@@ -1,9 +1,18 @@
 # Changelog
 
+## v1.2.0 (2026-12-19)
+
+### Changed
+- **DNDL 4.0 migration**: the static frontend now consumes the unmodified `dreamnight-design` 4.0 fixed layer copied to `public/vendor/dndl4/` (`tokens.css`, `dndl.css`, `js/dndl.js`, `assets/`, `assets/fonts`); the previous vendor tree was removed
+- **Shell rework**: ink topbar and page header, paper body, ink footer; no theme toggle; mobile navigation in a DNDL drawer
+- **Timeline and event detail**: the 30-day sweep is a 30-column grid without horizontal scrolling; event rows toggle `hidden` in place instead of using `DNDL.motion.expand`
+- **State handling**: neutral loading placeholders before the first response; empty and error states clear affected panels
+- **Screenshots and docs**: current-build screenshots live in `docs/screenshots/dndl4/`, pre-migration captures in `docs/screenshots/before/`; `docs/DNDL-DECISIONS.md` and `docs/dndl-objects.md` describe the 4.0 decisions
+
 ## v1.1.0 (2026-12-07)
 
 ### Changed
-- **DNDL 2.0 migration**: the dashboard now consumes the unmodified `dreamnight-design` 2.0 `dndl.css`, `dndl.js`, `tokens.json` and font assets; the 1.0 token/material/motion files were removed (`public/vendor/dndl/`)
+- **DNDL 2 migration**: the dashboard now consumes the unmodified `dreamnight-design` 2.0 `dndl.css`, `dndl.js`, `tokens.json` and font assets; the 1.0 token/material/motion files were removed (`public/vendor/dndl/`)
 - **Object-first UI**: the next-reset window is the single subject; status, 30-day sweep, event ledger and model evidence are supporting objects recorded in `docs/dndl-objects.md`
 - **In-place event detail**: event rows expand without a modal and return to the same row; the forecast, sample count and heuristic confidence label remain visible together
 - **Responsive sweep**: the 30-day timeline keeps all 30 columns and scrolls inside its own band on narrow screens

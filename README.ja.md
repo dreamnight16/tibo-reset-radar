@@ -16,9 +16,9 @@ Tibo とは [Thibault Sottiaux](https://x.com/thsottiaux) —— OpenAI Codex �
 **公開サイト：** <https://reset.dreamnight.net.cn>
 
 <p align="center">
-  <img src="docs/screenshots/main-1440.png" alt="Tibo Reset Radar のメイン画面：次回リセット窓、確率ラダー、現在の状態、30 日イベントスイープ、イベント台帳" width="100%">
+  <img src="docs/screenshots/dndl4/tibo-1440.png" alt="Tibo Reset Radar のメイン画面（DNDL 4.0）：インク色のヘッダー、90 日統計、次回リセット予測、現在の状態パネル" width="100%">
 </p>
-<p align="center"><sub>現行ビルドの 1440 px 実画面。次回リセット窓を主題に、サンプル数とヒューリスティックな信頼度ラベルを予測の隣に表示します。ラベルは較正済み確率ではありません。</sub></p>
+<p align="center"><sub>DNDL 4.0 現行ビルドの 1440 px 実画面。次回リセット窓を主題に、インク色のヘッダーがデータ源の事実・ライブ状態・更新を担い、サンプル数とヒューリスティックな信頼度ラベルを予測の隣に表示します。ラベルは較正済み確率ではありません。</sub></p>
 
 ---
 
@@ -188,23 +188,28 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 
 ## デザイン
 
-フロントエンドは `dreamnight-design` の **DNDL 3.0（Precision Paper）** を消費し、固定層は編集しません。
+フロントエンドは `dreamnight-design` の **DNDL 4.0（Arknights interface language）** を消費し、固定層は編集しません。
 
-- `public/vendor/dndl3/tokens.css`、`dndl.css`、`js/dndl.js`、`assets/fonts` はそのままコピーし、契約 SHA-256（`tokens.css` `4EF3408F…`、`dndl.css` `0313E4BC…`、`js/dndl.js` `8005C6BC…`）を維持しています。
-- ページは DNDL のシェル（`d3-app`、rail、topbar、page）と DNDL コンポーネントを使い、製品固有のレイアウトは `rr-` クラスに置いて `var(--d3-*)` ロールだけを消費します。2.0 の `public/vendor/dndl` は削除しました。
-- 直角、4 つの書体ロール、コントロール高 28/32/40/48。グラデーション、ガラス、装飾的な影はなく、モーションは状態の説明に限り `prefers-reduced-motion` に対応します。
-- オブジェクト優先：次回リセット窓が唯一の主題で、状態・30 日スイープ・イベント台帳・モデル根拠はその支えです（2.0 のオブジェクト表は `docs/dndl-objects.md`、3.0 の差分は `docs/DNDL-DECISIONS.md`）。
+- `public/vendor/dndl4/` の固定層は `dreamnight-design` の `dndl-4.0` ブランチ、コミット `5a03c98` からコピーしたものです（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`）。上流とバイト単位で同一で、旧 vendor ディレクトリは削除しました。
+- ページは DNDL 4.0 のシェル（インク色のトップバー、インク色のヘッダー、紙面の本文、インク色のフッター）と DNDL コンポーネントを使い、製品固有のレイアウトは `rr-` クラスに置いて `var(--dndl-*)` ロールだけを消費します。
+- 直角（角丸 0）、3 つの書体ロール（Noto Sans SC / Saira / IBM Plex Mono）、コントロール高 24/30/36/44/48。グラデーション、ガラス、ぼかし、影はなく、モーションは状態の説明に限り `prefers-reduced-motion` に対応します。
+- 紙面が主サーフェスで、トップバー・ヘッダー・フッターは明示的なインクサーフェスです。テーマ切替はありません。
+- オブジェクト優先：次回リセット窓が唯一の主題で、予測と状態が左右に並びます。統計行・30 日タイムライン・イベント台帳・モデル根拠はその支えです（オブジェクト表は `docs/dndl-objects.md`、4.0 の決定は `docs/DNDL-DECISIONS.md`）。
 - 読み込み中・サンプル不足・接続失敗の状態では、影響するオブジェクトを空にするか表示しない。失敗した要求で前回のレスポンスを残さない。
-- イベント行は `aria-expanded` を持つボタンでその場に展開し、フォーカスリングを見せ、モーダルは使いません。30 日スイープは狭い画面でも 30 列を保持し、帯の中だけで横スクロールします。
+- イベント行は `aria-expanded` を持つボタンでその場に `hidden` を切り替えて展開し、モーダルは使いません。Esc で閉じてフォーカスを戻します。30 日スイープは 30 列グリッドで全日期を保持し、390 px で横スクロールは不要です。
 - 更新は値とバー幅だけを書き換え、ページ全体の入場を再生しません。
 - これは視覚言語の移行であり、新しい予測精度の主張ではありません。
 
-現行ビルドのスクリーンショット：
-- `main-1440.png` — 1440 px のメイン画面。次回リセット窓を唯一の主対象とする。
-- `detail-1440.png` — キーボードで展開したイベント行。フォーカスリング、項目、元投稿はその場に残る。
-- `empty-1440.png` — サンプル 0 の状態。窓も確率も出さず、ダミーイベントも入れない。
-- `main-390.png` — 390 px のレイアウト。30 日帯は 30 列を保持し、帯内で横スクロールする。
-- `error-1440.png` — `/api/view` 失敗時。全パネルを空にし、再試行を出し、古いデータを残さない。
+現行ビルドのスクリーンショット（`docs/screenshots/dndl4/`）：
+- `tibo-1440.png` — 1440 px のファーストビュー。インク色のヘッダー、統計行、予測と状態の 2 パネル。
+- `tibo-full-1440.png` — 1440 px のフルページ。根拠パネル、イベント台帳、インク色のフッター。
+- `tibo-390.png` — 390 px のレイアウト。単一カラムで横方向のオーバーフローなし。
+- `tibo-events-1440.png` — イベント行をその場で展開。
+- `tibo-loading-1440.png` — 初回リクエスト待機中。中立の読み込み状態とプレースホルダー。
+- `tibo-empty-1440.png` — サンプル 0 の状態。窓も確率も出さず、ダミーイベントも入れない。
+- `tibo-error-1440.png` — `/api/view` 失敗時。全パネルを空にし、再試行を出し、古いデータを残さない。
+- `tibo-menu-390.png` — 390 px のドロワーナビゲーション。
+- `docs/screenshots/before/` に移行前（前のデザイン言語）のスクリーンショット（1440/390）を比較用に保存。
 
 ---
 
@@ -217,7 +222,7 @@ python tools/evaluate_forecast.py --fetch   # 新しいスナップショット�
 ## 関連プロジェクト
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 本プロジェクトを掲載している個人ポータル
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 仕様
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 4.0 仕様
 
 ---
 

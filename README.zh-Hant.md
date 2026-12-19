@@ -16,9 +16,9 @@ Tibo 指 [Thibault Sottiaux](https://x.com/thsottiaux)——OpenAI Codex 產品�
 **線上網址：** <https://reset.dreamnight.net.cn>
 
 <p align="center">
-  <img src="docs/screenshots/main-1440.png" alt="Tibo 重置雷達主介面：下一次重置視窗、機率階梯、目前狀態、30 天事件掃描與事件帳本" width="100%">
+  <img src="docs/screenshots/dndl4/tibo-1440.png" alt="Tibo 重置雷達主介面（DNDL 4.0）：終端報頭、90 天統計、下一次重置預測與目前狀態面板" width="100%">
 </p>
-<p align="center"><sub>目前建置 1440 寬實拍。主視覺是下一次重置視窗；樣本數與啟發式信賴度標籤緊鄰預測，不把標籤當成校準機率。</sub></p>
+<p align="center"><sub>DNDL 4.0 目前建置 1440 寬實拍。主視覺是下一次重置視窗；終端報頭承載資料源事實、即時狀態與重新整理，樣本數與啟發式信賴度標籤緊鄰預測，不把標籤當成校準機率。</sub></p>
 
 ---
 
@@ -190,23 +190,28 @@ python tools/evaluate_forecast.py --fetch   # 採集一份新快照
 
 ## 介面設計
 
-前端消費 **DNDL 3.0（Precision Paper）**，不改動固定層：
+前端消費 **DNDL 4.0（Arknights interface language）**，不改動固定層：
 
-- `public/vendor/dndl3/tokens.css`、`dndl.css`、`js/dndl.js` 與 `assets/fonts` 原樣複製，並保持契約 SHA-256（`tokens.css` `4EF3408F…`、`dndl.css` `0313E4BC…`、`js/dndl.js` `8005C6BC…`）。
-- 頁面使用 DNDL 外殼（`d3-app`、rail、topbar、page）與 DNDL 元件；產品版面寫在 `rr-` 前綴類別裡，只消費 `var(--d3-*)` 角色。2.0 的 `public/vendor/dndl` 已刪除。
-- 直角、四字體角色、控制項高度 28/32/40/48；無漸層、玻璃與裝飾陰影；動效只解釋狀態並支援 `prefers-reduced-motion`。
-- 物件先行：下一次重置視窗是唯一主體；狀態、30 天掃描、事件帳本與模型證據都是它的支撐物件（2.0 物件表見 `docs/dndl-objects.md`，3.0 偏移見 `docs/DNDL-DECISIONS.md`）。
+- `public/vendor/dndl4/` 中的固定層複製自 `dreamnight-design` `dndl-4.0` 分支提交 `5a03c98`（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`），與上游逐位元組一致；舊版 vendor 目錄已刪除。
+- 頁面使用 DNDL 4.0 外殼（終端頂欄、終端報頭、紙面主體、終端頁尾）與 DNDL 元件；產品版面寫在 `rr-` 前綴類別裡，只消費 `var(--dndl-*)` 角色。
+- 直角（圓角 0）、三字體角色（Noto Sans SC / Saira / IBM Plex Mono）、控制項高度 24/30/36/44/48；無漸層、玻璃、模糊與陰影；動效只解釋狀態並支援 `prefers-reduced-motion`。
+- 紙面是主表面，頂欄、報頭與頁尾是顯式的終端表面；不提供主題切換。
+- 物件先行：下一次重置視窗是唯一主體，預測與狀態左右並列；統計條、30 天時間帶、事件帳本與模型證據都是它的支撐物件（物件表見 `docs/dndl-objects.md`，4.0 決策見 `docs/DNDL-DECISIONS.md`）。
 - 載入、樣本不足和連線失敗狀態會清空或暫不顯示受影響的物件；請求失敗時不會把上一次回應留在頁面上。
-- 事件列由帶 `aria-expanded` 的按鈕在原位展開，焦點環可見，不彈 modal；30 天掃描在窄螢幕保留全部 30 欄，只在帶內橫向捲動。
+- 事件列由帶 `aria-expanded` 的按鈕在原位切換 `hidden` 展開，不彈 modal；Esc 收起並歸還焦點。30 天掃描以 30 欄網格保留全部日期，390 寬下無需橫向捲動。
 - 重新整理只更新數值與條寬，不重播整頁入場。
 - 這是視覺語言遷移，不構成新的預測準確率聲明。
 
-目前建置截圖：
-- `main-1440.png` — 1440 px 主面板；下一次重置視窗是唯一主體。
-- `detail-1440.png` — 以鍵盤展開的事件列；焦點環、欄位與來源原帖保持原位。
-- `empty-1440.png` — 零樣本狀態：不給出視窗與機率，也不注入佔位事件。
-- `main-390.png` — 390 px 版面；30 天帶保留 30 欄，在帶內橫向捲動。
-- `error-1440.png` — `/api/view` 失敗：所有面板清空，提供重試，不保留舊資料。
+目前建置截圖（`docs/screenshots/dndl4/`）：
+- `tibo-1440.png` — 1440 px 首屏；終端報頭、統計條、預測與狀態雙面板。
+- `tibo-full-1440.png` — 1440 px 全頁；預測依據、事件帳本與終端頁尾。
+- `tibo-390.png` — 390 px 版面；單欄，無橫向溢出。
+- `tibo-events-1440.png` — 事件列原位展開。
+- `tibo-loading-1440.png` — 首次請求未返回：中性載入狀態與佔位文案。
+- `tibo-empty-1440.png` — 零樣本狀態：不給出視窗與機率，也不注入佔位事件。
+- `tibo-error-1440.png` — `/api/view` 失敗：所有面板清空，提供重試，不保留舊資料。
+- `tibo-menu-390.png` — 390 px 抽屜導覽。
+- `docs/screenshots/before/` 保留遷移前（上一版設計語言）截圖（1440/390）作對照。
 
 ---
 
@@ -219,7 +224,7 @@ python tools/evaluate_forecast.py --fetch   # 採集一份新快照
 ## 相關專案
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 收錄本專案的個人入口網站
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 規範
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 4.0 規範
 
 ---
 

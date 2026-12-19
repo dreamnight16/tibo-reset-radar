@@ -1,4 +1,4 @@
-/* Tibo Reset Radar — DNDL 3.0 renderer.
+/* Tibo Reset Radar — DNDL 4.0 renderer.
    The API contract is unchanged: /api/view returns prediction, status, stats,
    timeline, latest_post, events, alerts and health. This file only changes how
    those objects are expressed and adds in-place event detail. */
@@ -166,7 +166,7 @@
     $("alerts-panel").hidden = true;
     $("alerts").textContent = "";
 
-    setText("source-line", "数据源：—");
+    setText("source-line", "—");
     setText("health-line", "—");
     document.documentElement.removeAttribute("data-rr-ready");
   }
@@ -316,7 +316,7 @@
     if (post.time) meta.appendChild(el("span", null, post.time));
     var url = safeUrl(post.url);
     if (url) {
-      var link = el("a", null, "在 X 查看 ↗");
+      var link = el("a", null, "在 X 查看");
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -380,22 +380,19 @@
     return list;
   }
 
+  function setEventOpen(btn, detail, open) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    detail.setAttribute("aria-hidden", open ? "false" : "true");
+    detail.hidden = !open;
+  }
+
   function bindEventRow(btn, detail) {
     btn.addEventListener("click", function () {
-      var open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      detail.setAttribute("aria-hidden", open ? "false" : "true");
-      if (window.DNDL && DNDL.motion) {
-        DNDL.motion.expand(detail, open);
-      } else {
-        detail.style.height = open ? "auto" : "0px";
-      }
+      setEventOpen(btn, detail, btn.getAttribute("aria-expanded") !== "true");
     });
     btn.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
-        btn.setAttribute("aria-expanded", "false");
-        detail.setAttribute("aria-hidden", "true");
-        if (window.DNDL && DNDL.motion) DNDL.motion.expand(detail, false);
+        setEventOpen(btn, detail, false);
         btn.focus();
       }
     });
@@ -433,7 +430,7 @@
       var detail = el("div", "rr-event-detail");
       detail.id = detailId;
       detail.setAttribute("aria-hidden", "true");
-      detail.style.height = "0px";
+      detail.hidden = true;
       var inner = el("div", "rr-event-detail-inner");
       var grid = el("dl", "rr-detail-grid");
 
@@ -480,7 +477,7 @@
       if (alert.detail) body.appendChild(el("p", "rr-alert-detail", alert.detail));
       var url = safeUrl(alert.link);
       if (url) {
-        var link = el("a", null, "查看来源 ↗");
+        var link = el("a", null, "查看来源");
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -497,7 +494,7 @@
     var health = view.health || {};
     var source = view.source || {};
     var config = view.config || {};
-    $("source-line").textContent = "数据源：" + (source.name || "—") + (source.url ? " · " + source.url : "");
+    $("source-line").textContent = (source.name || "—") + (source.url ? " · " + source.url : "");
     $("health-line").textContent =
       "轮询 " + (health.poll_count || 0) + " 次" +
       " · 上次成功 " + (health.last_success ? agoText(health.last_success) : "尚未成功") +

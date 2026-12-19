@@ -1,73 +1,85 @@
-# DNDL 3.0 迁移决策
+# DNDL 4.0 迁移决策
 
-Tibo Reset Radar 的前端视觉迁移记录。固定层（tokens / 实现 / 脚本 / 字体）不在本仓库修改，页面层只消费 3.0 语义 Token 与组件。
+Tibo Reset Radar 的前端视觉迁移记录。固定层（tokens / 实现 / 脚本 / 资产 / 字体）不在本仓库修改，页面层只消费 4.0 语义 Token 与组件；信息架构与 API 契约保持不变。
 
 ## 固定层
 
-来源：`dreamnight-design` main `3c4937b`（DNDL 3.0.0-rc.1，契约冻结版）。
+来源：`dreamnight-design` 分支 `dndl-4.0`，提交 `5a03c9861a2e5826fb85a4c6bc4835d46731ead5`（215 个 Token 角色，已移除旧别名 `--dndl-signal*` 与 `--dndl-shadow-overlay`，浮层无阴影）。
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `public/vendor/dndl3/tokens.css` | `4EF3408F9D963FAD079021F6390D08DB88DDE42802431A79C843B1D48679C087` |
-| `public/vendor/dndl3/dndl.css` | `0313E4BCD9BFA0AACF10AB3C6A98B552AA882D76197F404E6A707D3C534DEA70` |
-| `public/vendor/dndl3/js/dndl.js` | `8005C6BC55CF3697045D6C6D3EBCF8331351B33C98412F987BC7B9C6D48C76A6` |
+| `public/vendor/dndl4/tokens.css` | `211673D5C41E0CCF4B546F543DA29C0EF545FFD0CB921155BA00BD0A17AC8F92` |
+| `public/vendor/dndl4/dndl.css` | `08FA543BC07CA9C4846A0B8AE2D58C11936FE4BE13B0D21CD73892D1857EE4DD` |
+| `public/vendor/dndl4/js/dndl.js` | `C8F1EF54DA518A1460E7A276F2950AF12F0931C38D8F42AFB0E36B30C9631072` |
+| `public/vendor/dndl4/assets/icons.svg` | `C6A77DF5D0B39CB6FB1B8E24C5A587D76E7739EDA8D99EEACB05C2939380B96B` |
+| `public/vendor/dndl4/assets/mark.svg` | `81618F582BB6B98E4CD802165E7B9FC94C03370322F2F91BC2694F05E08AD8D7` |
+| `public/vendor/dndl4/assets/favicon.svg` | `AA6D92781A7E2C8735AC80CBFBB49B6813B71B9A1C4FF3B4F2FA170FF60B48EB` |
+| `public/vendor/dndl4/assets/fonts/noto-sans-sc-sub.woff2` | `3703DDD96FE3A7948D046B0D48BB2E55B40C806C5EC04612E0352D5182920F53` |
+| `public/vendor/dndl4/assets/fonts/plex-mono.woff2` | `2BDD073C4BA28C8E97B1375F387FA5D874D85A2579AD2D83D3C1363F9BA49644` |
+| `public/vendor/dndl4/assets/fonts/saira-var.ttf` | `9D050FC5A01C85F74C4257C207D50B55D1E40C37308C642F974A2C5003231DDE` |
+| `public/vendor/dndl4/assets/fonts/Saira-OFL.txt` | `F2665D4718B452B3818A877191355AC884A6B9B419D35408FE7EE487E9E8F30F` |
 
-`assets/fonts` 四个子集字体原样复制，保持 CSS 中的相对路径。复制后未手改任何数值。
+上一版 vendor 目录已整体删除。产品页面样式 `public/style.css` 只消费 `var(--dndl-*)`，不写十六进制/rgb 颜色、不写 `!important`、不写页面级圆角与阴影。
 
-## D-01 外壳：d3-app + rail + topbar + page
+## D-01 外壳：终端顶栏 + 终端报头 + 纸面主体 + 终端页脚
 
-- `body.d3-app`，rail 五个锚点（预测 / 状态 / 时间线 / 台账 / 依据），topbar 五个入口与主题切换按钮；页脚四栏（说明、当前快照、索引、项目）。
-- 页面布局类使用 `rr-` 前缀，只写 `var(--d3-*)`；没有页面级 `!important`，不覆盖固定层组件。
-- 保留 `data-product="lab"`；移除 2.0 的 `data-expression`（3.0 不再使用表达层）。
-- 依据：DNDL 3.0 外壳与产品独立信息架构（AGENTS.md「消费」与「硬规则」）。
+- 删除 3.0 的左侧 rail 与主题切换按钮。DNDL 4.0 以纸面为主表面，终端只作为报头/页脚的深色带：`header.dndl-topbar[data-surface="ink"]`、`header.rr-head[data-surface="ink"]` 与 `footer.dndl-footer[data-surface="ink"]`；主体区域使用纸面。
+- 顶栏品牌使用 `assets/mark.svg` 与 `Tibo / Reset Radar`，保留五个页内锚点（预测 / 状态 / 时间线 / 台账 / 依据），右侧为「第三方监测」标签；窄屏（< 768px）改为菜单按钮打开 `dialog#mobile-menu.dndl-drawer`，导航链接收起在抽屉里。
+- 报头改为终端深色带：左侧 kicker、`RESET RADAR` 标题与导语，右侧 数据源 / 方法 / 性质 三行事实表 + 实时状态、更新时间与刷新主按钮（`dndl-btn--primary`）。
+- 页脚为三栏（项目说明、数据源、运行状态）加底栏（项目名 / 第三方监测 / DNDL 4.0）。所有产品布局类保持 `rr-` 前缀，不覆盖固定层数值。
 
-## D-02 9px 陷阱：品牌副标题与顶栏导航
+## D-02 抽屉关闭按钮的固定层缺陷
 
-固定层在顶栏有 9px 的 `.d3-topbar__brand span`，窄屏还有 8px 的 `.d3-topbar__link`。审计把这些文本判为 tiny（< 10px）。页面侧不修改固定层，改为：
+5a03c98 中 `.dndl-drawer__head .dndl-btn` 只覆盖了 `border-color` 与 `color`，基础 `.dndl-btn` 仍带 `background: var(--dndl-surface)`，导致深色抽屉头上的关闭按钮是白底白图标。页面侧不修改固定层，改用固定层已有的 `dndl-btn--ghost` 变体（透明底），关闭图标在终端带上可见。该问题已上报固定层维护方。
 
-- 品牌副标题用自有 `.rr-brand-sub`（`--d3-fs-2xs` = 10px）。
-- 顶栏导航文字包进 `.rr-nav-label`（`--d3-fs-sm` = 12px）。
-- rail 的旋转标签加 `aria-hidden="true"`，只作装饰；可点击数字用 `.rr-rail-num` 撑到 44×28，满足点击区下限。
+## D-03 控件与标签
 
-## D-03 事件行高度 48px
+- 可点击事件行是展开按钮，`min-height: 48px`，与 4.0 控件高度档位一致；`rr-more`、内联重试使用 30/36px `dndl-btn--sm`。
+- 类型标签 `.rr-tag` 只作标签不作按钮；`quota_reset` 用 ink 底 + `--dndl-ink-inverse` 文字，`confirmed` 用 success 边框，`reset_card` 用 orange-500 边框，`inferred` 用虚线边框，NEW 用 primary 实底；状态不单靠颜色表达（同时有文字标签与形状）。
+- 焦点环使用固定层 `--dndl-focus`；图标使用 `assets/icons.svg` 的 `i-*` 线性图标，图标按钮均带 `aria-label`。
 
-审计的控件高度白名单是 28 / 32 / 40 / 48（±1）。事件行是可展开按钮，原实现 52px 被判 controls 违规。改为 `min-height: 48px`，内边距收到 `--d3-space-2`，行内日期、类型、chevron 仍单行可读。1440 与 390 均复测通过。
+## D-04 30 天时间带
 
-## D-04 类型标签的前景色
+- 4.0 版改为 30 列 CSS Grid（`repeat(30, minmax(0, 1fr))`），窄屏不横向滚动、不折叠日期：每列保留 30 天，390px 下仍一屏可见全部列；窄屏隐藏部分刻度文字，仅显示每 5 天标签，日期仍通过每列 `aria-label` 与 `title` 可读。
+- 新事件列使用 2px accent 外框 + `data-new="1"`，不只靠颜色。
 
-`.rr-tag--quota_reset` 采用 ink 底，文字需要纸面色。3.0 没有 `--d3-bg`，首版误用该变量导致回退为继承黑字，黑底黑字对比度 1.0。改为 `color: var(--d3-surface)`：paper 深底浅字、terminal 浅底深字，两种主题均通过。
+## D-05 事件详情展开
 
-## D-05 30 天时间带
+- 4.0 的运行时不再提供 `DNDL.motion.expand`；页面改为原生 `[hidden]` 切换：`button.rr-event-row` 维护 `aria-expanded` 与 `aria-controls`，详情容器 `div.rr-event-detail` 维护 `aria-hidden` 与 `hidden`。
+- 点击行按钮或按 Esc 收起并归还焦点；展开状态只通过 chevron 旋转与 `hidden` 切换表达，`prefers-reduced-motion` 下关闭过渡。
 
-30 列是数据本身（每天一格），窄屏不折叠列。时间带在自身容器内 `overflow-x: auto` 横向滚动，页面不产生横向溢出；轴标签保留等宽数字。
+## D-06 加载 / 空 / 错误状态
 
-## D-06 空态与错误态
+- 加载：`#status-panel` 初始 `data-state="loading"`（中性边框与标记，不再使用绿色 idle），时间带、最新动态、间隔分布与事件记录给出「正在读取…」占位文案；只有请求成功后才写入数据。
+- 空态：零样本视图由真实引擎 `engine.build_view(store.DEFAULT_STATE)` 生成，通过临时静态服务提供，不写入仓库；预测面板显示「样本不足，暂不给出窗口」，概率与事件留空。
+- 错误态：`/api/view` 失败时清空统计、预测、状态、时间带、动态与事件，显示「无法连接本地服务」+ 重试；不保留旧数据。
+- 四种状态截图见 `docs/screenshots/dndl4/`。
 
-- 空态：`/api/view` 返回零样本视图时，预测面板显示「样本不足，暂不给出窗口」，概率与时间带留空，事件账本显示「暂无事件记录」，页脚轮询 0 次。空态 JSON 由真实引擎 `engine.build_view(store.DEFAULT_STATE)` 生成后喂给静态 mock，不写入仓库、不伪造事件。
-- 错误态：`/api/view` 失败时清空所有数值与事件，显示连接失败与重试；不会保留上一次响应。
-- 截图：`docs/screenshots/empty-1440.png`、`docs/screenshots/error-1440.png`。
+## D-07 业务逻辑与 API 不动
 
-## D-07 业务逻辑不动
+- `app/`、`api/`、`tools/`、`tests/`、`config.json` 与 `/api/view` 数据契约未改；`public/app.js` 只改呈现层：事件详情改用 `hidden` 切换（移除 `DNDL.motion` 依赖）、去掉链接文字里的「↗」装饰、页脚数据源行不再重复「数据源：」前缀（页脚栏目标题已表达）。
+- 页面 ID 与数据绑定保持：`#predict-panel`、`#status-panel`、`#timeline`、`#events`、`#alerts-panel`、`#latest-post`、`#model-dist`、`#live-indicator` 等全部保留。
 
-`public/app.js`、`app/`、`api/`、采集与评测脚本、测试断言均未改。迁移只涉及 `public/index.html` 的结构与类名、`public/style.css` 的页面样式，以及固定层 vendor 的替换与截图。`data/state.json` 不在版本控制内。
+## D-08 截图与前后对照
 
-## D-08 2.0 vendor 删除
-
-`public/vendor/dndl/` 整体删除：LICENSE、tokens.json、css/dndl.css、js/dndl.js 与 assets/fonts（DelaGothicOne.ttf 2.4MB、MPLUSRounded1c ×4、NotoSansJP/SC、mono.woff2、ZenMaruGothic ×2）。页面中不再出现 `--sys-*`、`--dn-*` 或 `data-expression` 的引用；`DNDL.motion.expand` 保留用于展开/收起状态动画，并在 `prefers-reduced-motion` 下归零。
+- 迁移前（上一版设计语言，rail + paper 顶栏）截图保存在 `docs/screenshots/before/`（`tibo-1440.png`、`tibo-390.png`），用于对照，不替代当前构建截图。
+- 旧 3.0 的 `docs/screenshots/*.png` 与 `docs/preview-*.png` 已移除；`docs/evaluation.png` 是评测图表，保留。
+- 迁移后截图在 `docs/screenshots/dndl4/`。
 
 ## D-09 不适用项
 
-- 本项目无前端构建步骤，Python 直接服务 `public/index.html`，因此不涉及 Astro / esbuild 构建桥。
-- 本项目没有地图或地理数据；原「地图/点位」类需求不适用。
+- 本项目无前端构建步骤，Python 直接服务 `public/index.html`，不涉及 Astro / esbuild 构建桥。
+- 本项目无主题切换：4.0 固定层只有纸面与终端两种表面，页面以纸面为主，终端仅用于报头与页脚，不提供切换按钮。
+- 本项目没有地图或地理数据。
 
 ## 验收证据
 
 | 项目 | 结果 |
 | --- | --- |
-| DNDL 审计 1440×900 | `F:\dev\audit\dndl3-migration\tibo-audit-1440.json`，paper+terminal 2 条，tiny/contrast/radius/tap/overflowX/gradient/backdrop/controls/errors 全 0，pass=true |
-| DNDL 审计 390×844 | `F:\dev\audit\dndl3-migration\tibo-audit-390.json`，同上全 0，pass=true |
-| 截图 | `docs/screenshots/`：main-1440、main-390、detail-1440（键盘展开，焦点环 2px）、empty-1440、error-1440；CDP reduced-motion |
-| Python 编译 | `python -m compileall -q app api tests` → 0 |
-| 单元/回归测试 | `python -m unittest discover -s tests -v` → 33 tests OK，EXIT 0 |
+| Python 编译 | `python -m compileall -q app api tests` → 退出码 0 |
+| 单元/回归测试 | `python -m unittest discover -s tests` → 33 tests OK，退出码 0 |
+| DNDL 4.0 审计 | `node F:/dev/tools/audit-dndl4.mjs F:/dev/repos/tibo-reset-radar` → ERROR 0，退出码 0 |
+| 真实页面截图 | `docs/screenshots/dndl4/`：tibo-1440、tibo-full-1440、tibo-390、tibo-events-1440、tibo-empty-1440、tibo-error-1440、tibo-loading-1440、tibo-menu-390；Edge CDP 1440×900 与 390×844，字体 loaded，横向溢出 []，失败请求 []，控制台错误 [] |
+| 截图对照 | `docs/screenshots/before/` 保留迁移前 3.0 页面 |
 
-截图取自当前构建（本地服务 4402 + 静态 mock 4403/4404），1440×900 与 390×844，`prefers-reduced-motion: reduce`，未做后期拼接。
+截图取自当前构建（本地服务 `127.0.0.1:8787` 提供真实 `/api/view`；空态与加载态由临时 mock 提供真实引擎空视图与延迟响应，服务已停止），未做后期拼接。

@@ -16,7 +16,7 @@ Tibo 指 [Thibault Sottiaux](https://x.com/thsottiaux)——OpenAI Codex 产品�
 **线上地址：** <https://reset.dreamnight.net.cn>
 
 <p align="center">
-  <img src="docs/screenshots/main-1440.png" alt="Tibo 重置雷达主界面：下一次重置窗口、概率阶梯、当前状态、30 天事件扫描与事件账本" width="100%">
+  <img src="docs/screenshots/dndl4/tibo-1440.png" alt="Tibo 重置雷达主界面（DNDL 4.0）：终端报头、90 天统计、下一次重置预测与当前状态面板" width="100%">
 </p>
 <p align="center"><sub>当前构建 1440 宽实拍。主视觉是下一次重置窗口；样本量与启发式置信度标签紧邻预测，不把标签当作校准概率。</sub></p>
 
@@ -190,23 +190,28 @@ python tools/evaluate_forecast.py --fetch   # 采集一份新快照
 
 ## 界面设计
 
-前端消费 **DNDL 3.0（Precision Paper）**，不改动固定层：
+前端消费 **DNDL 4.0（Arknights interface language）**，不改动固定层：
 
-- `public/vendor/dndl3/tokens.css`、`dndl.css`、`js/dndl.js` 与 `assets/fonts` 原样复制，并保持契约 SHA-256（`tokens.css` `4EF3408F…`、`dndl.css` `0313E4BC…`、`js/dndl.js` `8005C6BC…`）。
-- 页面使用 DNDL 外壳（`d3-app`、rail、topbar、page）与 DNDL 组件；产品布局写在 `rr-` 前缀类里，只消费 `var(--d3-*)` 角色。2.0 的 `public/vendor/dndl` 已删除。
-- 直角、四字体角色、控件高度 28/32/40/48；无渐变、玻璃与装饰阴影；动效只解释状态并支持 `prefers-reduced-motion`。
-- 对象先行：下一次重置窗口是唯一主体；状态、30 天扫描、事件账本和模型证据都是它的支撑对象（2.0 对象表见 `docs/dndl-objects.md`，3.0 偏移见 `docs/DNDL-DECISIONS.md`）。
+- `public/vendor/dndl4/` 中的固定层复制自 `dreamnight-design` `dndl-4.0` 分支提交 `5a03c98`（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`mark.svg`、`favicon.svg`、`assets/fonts`），与上游逐字节一致；旧版 vendor 目录已删除。
+- 页面使用 DNDL 4.0 外壳（终端顶栏、终端报头、纸面主体、终端页脚）与 DNDL 组件；产品布局写在 `rr-` 前缀类里，只消费 `var(--dndl-*)` 角色。
+- 直角（圆角 0）、三字体角色（Noto Sans SC / Saira / IBM Plex Mono）、控件高度 24/30/36/44/48；无渐变、玻璃、模糊与阴影；动效只解释状态并支持 `prefers-reduced-motion`。
+- 纸面是主表面，顶栏、报头与页脚是显式的终端表面；不提供主题切换。
+- 对象先行：下一次重置窗口是唯一主体，预测与状态左右并列；统计条、30 天时间带、事件账本和模型证据都是它的支撑对象（对象表见 `docs/dndl-objects.md`，4.0 决策见 `docs/DNDL-DECISIONS.md`）。
 - 加载、样本不足和连接失败状态会清空或暂不显示受影响的对象；请求失败时不会把上一次响应留在页面上。
-- 事件行由带 `aria-expanded` 的按钮在原位展开，焦点环可见，不弹 modal；30 天扫描在窄屏保留全部 30 列，只在带内横向滚动。
+- 事件行由带 `aria-expanded` 的按钮在原位切换 `hidden` 展开，不弹 modal；Esc 收起并归还焦点。30 天扫描以 30 列网格保留全部日期，390 宽下无需横向滚动。
 - 刷新只更新数值与条宽，不重播整页入场。
 - 这是视觉语言迁移，不构成新的预测准确率声明。
 
-当前构建截图：
-- `main-1440.png` — 1440 px 主面板；下一次重置窗口是唯一主体。
-- `detail-1440.png` — 键盘展开的事件行；焦点环、字段与来源原帖保持原位。
-- `empty-1440.png` — 零样本状态：不给出窗口与概率，也不注入占位事件。
-- `main-390.png` — 390 px 布局；30 天带保留 30 列，在带内横向滚动。
-- `error-1440.png` — `/api/view` 失败：所有面板清空，提供重试，不保留旧数据。
+当前构建截图（`docs/screenshots/dndl4/`）：
+- `tibo-1440.png` — 1440 px 首屏；终端报头、统计条、预测与状态双面板。
+- `tibo-full-1440.png` — 1440 px 全页；预测依据、事件账本与终端页脚。
+- `tibo-390.png` — 390 px 布局；单列，无横向溢出。
+- `tibo-events-1440.png` — 事件行原位展开。
+- `tibo-loading-1440.png` — 首次请求未返回：中性加载状态与占位文案。
+- `tibo-empty-1440.png` — 零样本状态：不给出窗口与概率，也不注入占位事件。
+- `tibo-error-1440.png` — `/api/view` 失败：所有面板清空，提供重试，不保留旧数据。
+- `tibo-menu-390.png` — 390 px 抽屉导航。
+- `docs/screenshots/before/` 保留迁移前（上一版设计语言）截图（1440/390）作对照。
 
 ---
 
@@ -219,7 +224,7 @@ python tools/evaluate_forecast.py --fetch   # 采集一份新快照
 ## 相关项目
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — 收录本项目的个人门户
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 规范
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 4.0 规范
 
 ---
 

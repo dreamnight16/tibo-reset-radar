@@ -16,9 +16,9 @@ Tibo is [Thibault Sottiaux](https://x.com/thsottiaux), the product lead for Open
 **Live:** <https://reset.dreamnight.net.cn>
 
 <p align="center">
-  <img src="docs/screenshots/main-1440.png" alt="Tibo Reset Radar dashboard: next-reset window, probability ladder, current status, 30-day event sweep and event ledger" width="100%">
+  <img src="docs/screenshots/dndl4/tibo-1440.png" alt="Tibo Reset Radar dashboard (DNDL 4.0): ink header, 90-day stats, next-reset forecast and current status panels" width="100%">
 </p>
-<p align="center"><sub>Current build at 1440 px. The next-reset window is the subject; sample size and the heuristic confidence label stay next to the forecast.</sub></p>
+<p align="center"><sub>Current DNDL 4.0 build at 1440 px. The next-reset window is the subject; the ink header carries source facts, live status and refresh, and the heuristic confidence label stays next to the forecast.</sub></p>
 
 ---
 
@@ -188,23 +188,28 @@ python tools/evaluate_forecast.py --fetch   # collect a fresh snapshot
 
 ## Design
 
-The frontend consumes **DNDL 3.0 (Precision Paper)** from `dreamnight-design` without editing the fixed layer:
+The frontend consumes **DNDL 4.0 (Arknights interface language)** from `dreamnight-design` without editing the fixed layer:
 
-- `public/vendor/dndl3/tokens.css`, `dndl.css`, `js/dndl.js` and `assets/fonts` are copied verbatim and keep the contract SHA-256 hashes (`tokens.css` `4EF3408F…`, `dndl.css` `0313E4BC…`, `js/dndl.js` `8005C6BC…`).
-- The page uses the DNDL app shell (`d3-app`, rail, topbar, page) and DNDL components; product layout lives in `rr-` classes and consumes only `var(--d3-*)` roles. The 2.0 vendor tree `public/vendor/dndl` has been removed.
-- Plain corners, four type roles, controls at 28/32/40/48, no gradients, glass or decorative shadows; motion only explains state and honours `prefers-reduced-motion`.
-- Objects come first: the next-reset window is the single subject; status, the 30-day sweep, the event ledger and model evidence are its supporting objects (2.0 object map: `docs/dndl-objects.md`; 3.0 deviations: `docs/DNDL-DECISIONS.md`).
+- `public/vendor/dndl4/` holds the fixed layer copied from `dreamnight-design` branch `dndl-4.0` at commit `5a03c98` (`tokens.css`, `dndl.css`, `js/dndl.js`, `assets/icons.svg`, `mark.svg`, `favicon.svg`, `assets/fonts`), byte-identical to upstream. The old vendor tree is removed.
+- The page uses the DNDL 4.0 shell (ink topbar, ink page header, paper body, ink footer) and DNDL components; product layout lives in `rr-` classes and consumes only `var(--dndl-*)` roles.
+- Square corners (radius 0), three type roles (Noto Sans SC / Saira / IBM Plex Mono), control heights 24/30/36/44/48, no gradients, glass, blur or shadows; motion only explains state and honours `prefers-reduced-motion`.
+- Paper is the main surface; the topbar, page header and footer are explicit ink surfaces. There is no theme toggle.
+- Objects come first: the next-reset window is the single subject, with forecast and status side by side; stats, the 30-day timeline, the event ledger and model evidence support it (`docs/dndl-objects.md`; 4.0 decisions: `docs/DNDL-DECISIONS.md`).
 - Loading, insufficient-sample and connection-failure states clear or withhold the affected objects; a failed request never leaves the previous response on screen.
-- Event rows expand in place from a button with `aria-expanded` and a visible focus ring; there is no modal. The 30-day sweep keeps all 30 columns and scrolls inside its own band at narrow widths.
+- Event rows expand in place from a button with `aria-expanded` by toggling `hidden`; there is no modal, and Esc closes the row and returns focus. The 30-day sweep keeps all 30 days as a grid and needs no horizontal scrolling at 390 px.
 - Refresh updates values in place without replaying a page entrance.
 - This is a visual-language migration, not a claim of new forecast accuracy.
 
-Current-build screenshots:
-- `main-1440.png` — full dashboard at 1440 px; the next-reset window is the subject.
-- `detail-1440.png` — event row expanded by keyboard; focus ring, fields and source posts stay in place.
-- `empty-1440.png` — zero-sample state: no window and no probabilities; no placeholder event.
-- `main-390.png` — 390 px layout; the 30-day band keeps 30 columns and scrolls horizontally.
-- `error-1440.png` — `/api/view` failure; every panel is cleared, with retry and no stale data.
+Current-build screenshots (`docs/screenshots/dndl4/`):
+- `tibo-1440.png` — 1440 px first screen; ink header, stats row, forecast and status panels.
+- `tibo-full-1440.png` — 1440 px full page; evidence panels, event ledger and ink footer.
+- `tibo-390.png` — 390 px layout; single column, no horizontal overflow.
+- `tibo-events-1440.png` — event row expanded in place.
+- `tibo-loading-1440.png` — first request pending: neutral loading state and placeholders.
+- `tibo-empty-1440.png` — zero-sample state: no window and no probabilities; no placeholder event.
+- `tibo-error-1440.png` — `/api/view` failure; every panel is cleared, with retry and no stale data.
+- `tibo-menu-390.png` — 390 px drawer navigation.
+- `docs/screenshots/before/` keeps the pre-migration screenshots (1440/390) from the previous design language for comparison.
 
 ---
 
@@ -217,7 +222,7 @@ This is a third-party monitoring tool and is **not affiliated with OpenAI**. All
 ## Related
 
 - [dreamnight-portal](https://github.com/dreamnight16/dreamnight-portal) — the personal portal this project is listed on
-- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 3.0 specification
+- [dreamnight-design](https://github.com/dreamnight16/dreamnight-design) — DNDL 4.0 specification
 
 ---
 
