@@ -30,3 +30,6 @@ htmlcov/
 .tpl/
 .probe/
 *.genie
+
+.vercel
+.env*
